@@ -71,7 +71,9 @@ Then open http://localhost:8765. Canvas features do not work from `file://`.
 
 ## Credits
 
-*Detective: City of Angels* is designed by Evan Derrick, illustrated by Vincent Dutrait and published by Van Ryder Games. Card templates, kit art, card backs, the briefing sheet and the city planning map come from the official Case Design Kit, © Van Ryder Games. This project is not affiliated with Van Ryder Games. Cases made with the kit may not be sold.
+Case Builder is not affiliated with, endorsed by or sponsored by Van Ryder Games.
+
+*Detective: City of Angels* is designed by Evan Derrick, illustrated by Vincent Dutrait and published by Van Ryder Games. Card templates, suspect and evidence art, card backs, the briefing sheet and the City Planning Guide map come from the official Case Design Kit, © Van Ryder Games. **Artwork used with permission from Van Ryder Games. All other uses are expressly prohibited.** Cases made with the kit may not be sold.
 
 Fonts under the SIL Open Font License: Special Elite, Courier Prime, Permanent Marker, Caveat, Oswald. PDF output by jsPDF (MIT).
 

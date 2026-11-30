@@ -1,21 +1,21 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202611261456';
-import { KIT_ART } from './data/kit.js?v=202611261456';
-import { GUIDE } from './guide.js?v=202611261456';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202611301721';
+import { KIT_ART } from './data/kit.js?v=202611301721';
+import { GUIDE } from './guide.js?v=202611301721';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202611261456';
-import * as store from './store.js?v=202611261456';
+} from './model.js?v=202611301721';
+import * as store from './store.js?v=202611301721';
 import {
   fontsReady, kitThumb, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202611261456';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202611261456';
-import { buildPDF, PARTS } from './print.js?v=202611261456';
-import { demoCase } from './data/demo.js?v=202611261456';
-import { playView } from './play.js?v=202611261456';
+} from './render.js?v=202611301721';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202611301721';
+import { buildPDF, PARTS } from './print.js?v=202611301721';
+import { demoCase } from './data/demo.js?v=202611301721';
+import { playView } from './play.js?v=202611301721';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -689,10 +689,17 @@ function printDoc(kind, c = state.c) {
 // ---------- about ----------
 function aboutView() {
   return `<h1>About</h1><div class="panel">
-  <p>Case Builder is a free fan project for writing your own cases for <em>Detective: City of Angels</em>. It is not made by or affiliated with Van Ryder Games.</p>
-  <p><em>Detective: City of Angels</em> is designed by Evan Derrick, illustrated by Vincent Dutrait and published by <a href="https://vanrydergames.com/dcoa" rel="noopener">Van Ryder Games</a>. The card templates, kit art, card backs, briefing sheet and city planning map come from the official Case Design Kit, and the guide here summarises its Case Design Guide. All of that content is © Van Ryder Games. Cases made with the kit may not be sold or exchanged for money without Van Ryder Games' written permission.</p>
+  <p>Case Builder is a free fan project for writing and playing your own cases for <em>Detective: City of Angels</em>.</p>
+  <p><strong>Case Builder is not affiliated with, endorsed by or sponsored by Van Ryder Games.</strong></p>
+  <h2>Artwork credits</h2>
+  <p><em>Detective: City of Angels</em> is designed by Evan Derrick, illustrated by Vincent Dutrait and published by <a href="https://vanrydergames.com/dcoa" rel="noopener">Van Ryder Games</a>.</p>
+  <p>The card templates, suspect and evidence art, card backs, briefing sheet and City Planning Guide map come from the official Case Design Kit, © Van Ryder Games. <strong>Artwork used with permission from Van Ryder Games. All other uses are expressly prohibited.</strong></p>
+  <p>The guide on this site summarises the Case Design Guide by Van Ryder Games. Cases made with the kit may not be sold or exchanged for money without Van Ryder Games' written permission.</p>
+  <h2>Other credits</h2>
   <p>Fonts: Special Elite (Astigmatic), Courier Prime (Alan Dague-Greene), Permanent Marker (Font Diner), Caveat (Pablo Impallari) and Oswald (Vernon Adams), all under the SIL Open Font License. PDFs are made with jsPDF (MIT licence).</p>
+  <h2>Privacy</h2>
   <p>Your cases stay in your browser. Nothing is uploaded anywhere.</p>
+  <h2>Contact</h2>
   <p>Made by <a href="https://boardgamegeek.com/profile/slyfoxbgg" rel="noopener">Ivan</a>. Questions or suggestions: <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a>.</p>
   </div>`;
 }
