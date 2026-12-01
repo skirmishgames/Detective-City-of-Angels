@@ -75,6 +75,8 @@ Case Builder is not affiliated with, endorsed by or sponsored by Van Ryder Games
 
 *Detective: City of Angels* is designed by Evan Derrick, illustrated by Vincent Dutrait and published by Van Ryder Games. Card templates, suspect and evidence art, card backs, the briefing sheet and the City Planning Guide map come from the official Case Design Kit, © Van Ryder Games. **Artwork used with permission from Van Ryder Games. All other uses are expressly prohibited.** Cases made with the kit may not be sold.
 
+At Van Ryder Games' request, every printed page carries the notice too: the PDF card sheets (in the left margin, clear of the crop marks), the briefing (along the bottom edge) and the browser-printed Chisel grid, epilogue, case bible and city plan (as a footer). The wording lives in `LEGAL` in `js/print.js`.
+
 Fonts under the SIL Open Font License: Special Elite, Courier Prime, Permanent Marker, Caveat, Oswald. PDF output by jsPDF (MIT).
 
 Made by Ivan ([BoardGameGeek](https://boardgamegeek.com/profile/slyfoxbgg)). Contact: skirmishgames.app@gmail.com

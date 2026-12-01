@@ -1,21 +1,21 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202611301721';
-import { KIT_ART } from './data/kit.js?v=202611301721';
-import { GUIDE } from './guide.js?v=202611301721';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612010022';
+import { KIT_ART } from './data/kit.js?v=202612010022';
+import { GUIDE } from './guide.js?v=202612010022';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202611301721';
-import * as store from './store.js?v=202611301721';
+} from './model.js?v=202612010022';
+import * as store from './store.js?v=202612010022';
 import {
   fontsReady, kitThumb, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202611301721';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202611301721';
-import { buildPDF, PARTS } from './print.js?v=202611301721';
-import { demoCase } from './data/demo.js?v=202611301721';
-import { playView } from './play.js?v=202611301721';
+} from './render.js?v=202612010022';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612010022';
+import { buildPDF, PARTS, LEGAL } from './print.js?v=202612010022';
+import { demoCase } from './data/demo.js?v=202612010022';
+import { playView } from './play.js?v=202612010022';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -646,7 +646,9 @@ function docHTML(kind, c = state.c) {
   p{margin:0 0 6pt;white-space:pre-wrap}
   .map{position:relative}.map img{width:100%;display:block}
   .pin{position:absolute;transform:translate(-50%,-50%);width:22pt;height:22pt;border:3pt solid #c00;border-radius:4pt}
-  ul{margin:0;padding-left:14pt}`;
+  ul{margin:0;padding-left:14pt}
+  body{padding-bottom:12pt}
+  .legal{position:fixed;left:0;right:0;bottom:0;font:6.5pt Arial,sans-serif;color:#555;text-align:center;background:#fff;padding-top:2pt}`;
   const fonts = `<link rel="stylesheet" href="${base}css/styles.css" media="none" onload="this.media='all'">`;
   let body = '';
   if (kind === 'grid') {
@@ -674,7 +676,7 @@ function docHTML(kind, c = state.c) {
       <h2>Search cards</h2><ul>${c.search.map(s => `<li>${esc(searchTitle(c, s))}: ${esc(searchInstruction(c, s) || 'no result')}${s.archive ? ' (archive)' : ''}</li>`).join('')}</ul>
       <h2>Notes</h2><p>${esc(c.notes)}</p>`;
   }
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(c.title)}</title>${fonts}<style>${css}</style></head><body>${body}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(c.title)}</title>${fonts}<style>${css}</style></head><body>${body}<div class="legal">${esc(LEGAL)}</div></body></html>`;
 }
 function printDoc(kind, c = state.c) {
   const f = $('#printFrame');
