@@ -1,21 +1,21 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612010022';
-import { KIT_ART } from './data/kit.js?v=202612010022';
-import { GUIDE } from './guide.js?v=202612010022';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612050552';
+import { KIT_ART } from './data/kit.js?v=202612050552';
+import { GUIDE } from './guide.js?v=202612050552';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612010022';
-import * as store from './store.js?v=202612010022';
+} from './model.js?v=202612050552';
+import * as store from './store.js?v=202612050552';
 import {
   fontsReady, kitThumb, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612010022';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612010022';
-import { buildPDF, PARTS, LEGAL } from './print.js?v=202612010022';
-import { demoCase } from './data/demo.js?v=202612010022';
-import { playView } from './play.js?v=202612010022';
+} from './render.js?v=202612050552';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612050552';
+import { buildPDF, PARTS, LEGAL } from './print.js?v=202612050552';
+import { demoCase } from './data/demo.js?v=202612050552';
+import { playView } from './play.js?v=202612050552';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
