@@ -91,6 +91,7 @@ export const GUIDE = [
 <li>Write the <strong>archived</strong> ones first: found suspects and removed evidence. Those can only be read once, then the place cannot be searched again.</li>
 <li>Cards that are not archived get read by several detectives. Write them so the same thing can happen again ("she snatches the receipt back").</li>
 <li>Search cards can answer your unanswered questions directly, saving a Case card.</li>
+<li>Add one <strong>All Other Locations</strong> card. The Chisel hands it over whenever a detective searches a location that has no card of its own. The usual result is RECEIVE 1 SCRATCH, so a wasted search still pays a little.</li>
 </ul>
 <p>${step('search', 'Open the Search cards')}</p>`,
   },

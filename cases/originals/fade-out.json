@@ -1385,6 +1385,25 @@
     }
    },
    {
+    "id": "srch_other",
+    "kind": "other",
+    "loc": "",
+    "suspect": "",
+    "title": "",
+    "text": "Nobody here has seen Rex Calloway since the trades ran his picture. A bellhop sells you a rumour about a starlet and a bandleader. It isn't worth much, but it's worth something.",
+    "action": "custom",
+    "target": "",
+    "place": "",
+    "instruction": "RECEIVE 1 SCRATCH",
+    "archive": false,
+    "image": {
+     "src": "",
+     "zoom": 1,
+     "x": 0,
+     "y": 0
+    }
+   },
+   {
     "id": "srchfo118",
     "kind": "location",
     "loc": 9,

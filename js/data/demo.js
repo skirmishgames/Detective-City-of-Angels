@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612050552';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612051544';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -89,7 +89,7 @@ export function demoCase() {
 
   const S = (kind, ref, text, action = 'none', target = '', extra = {}) => {
     const s = newSearch(kind);
-    if (kind === 'location') s.loc = ref; else { s.suspect = ref; s.image.src = 'suspect'; }
+    if (kind === 'location') s.loc = ref; else if (kind === 'suspect') { s.suspect = ref; s.image.src = 'suspect'; }
     Object.assign(s, { text, action, target, ...extra });
     c.search.push(s);
     return s;
@@ -102,6 +102,7 @@ export function demoCase() {
   S('location', 9, 'The band is rehearsing without a trumpet. The bartender says Moretti and Lenny shouted at each other two nights ago. "Then Lenny\'s doctor came by and calmed him down."');
   S('location', 54, 'The nurse at the front desk points you down the corridor to a man in a pressed suit, checking his watch.', 'place', C.id, { place: 54, archive: true });
   S('location', 48, 'Pike\'s office is neat as a pin. In the bottom drawer, behind the medical journals, is a dented tin of rat poison.', 'take', E.id, { archive: true });
+  S('other', '', 'Nobody here knew Lenny Vance or wants to. A cab driver swears he once drove a trumpet player to the Frostonya and charges you for the story.', 'custom', '', { instruction: 'RECEIVE 1 SCRATCH' });
   S('location', 22, 'The Stag & Bull is empty at this hour. The barman has never heard of Lenny Vance and would like you to leave.');
 
   c.briefing.body = [

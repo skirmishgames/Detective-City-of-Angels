@@ -596,6 +596,25 @@
     }
    },
    {
+    "id": "srch_other",
+    "kind": "other",
+    "loc": "",
+    "suspect": "",
+    "title": "",
+    "text": "Nobody here knew Lenny Vance or wants to. A cab driver swears he once drove a trumpet player to the Frostonya and charges you for the story.",
+    "action": "custom",
+    "target": "",
+    "place": "",
+    "instruction": "RECEIVE 1 SCRATCH",
+    "archive": false,
+    "image": {
+     "src": "",
+     "zoom": 1,
+     "x": 0,
+     "y": 0
+    }
+   },
+   {
     "id": "srchi0nezmufzl",
     "kind": "location",
     "loc": 22,

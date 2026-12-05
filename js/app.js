@@ -1,21 +1,21 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612050552';
-import { KIT_ART } from './data/kit.js?v=202612050552';
-import { GUIDE } from './guide.js?v=202612050552';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612051544';
+import { KIT_ART } from './data/kit.js?v=202612051544';
+import { GUIDE } from './guide.js?v=202612051544';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612050552';
-import * as store from './store.js?v=202612050552';
+} from './model.js?v=202612051544';
+import * as store from './store.js?v=202612051544';
 import {
   fontsReady, kitThumb, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612050552';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612050552';
-import { buildPDF, PARTS, LEGAL } from './print.js?v=202612050552';
-import { demoCase } from './data/demo.js?v=202612050552';
-import { playView } from './play.js?v=202612050552';
+} from './render.js?v=202612051544';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612051544';
+import { buildPDF, PARTS, LEGAL } from './print.js?v=202612051544';
+import { demoCase } from './data/demo.js?v=202612051544';
+import { playView } from './play.js?v=202612051544';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -493,13 +493,13 @@ function searchStep() {
   if (!state.selSearch || !c.search.some(s => s.id === state.selSearch)) state.selSearch = c.search[0]?.id || null;
   const s = c.search.find(x => x.id === state.selSearch);
   const tiles = `<div class="tiles">${c.search.map(x => `<button type="button" class="tile${x.id === state.selSearch ? ' on' : ''}" data-act="selsearch" data-id="${x.id}">
-    <span class="L" style="font-size:1.2rem">${esc(x.kind === 'location' ? (x.loc ? `(${x.loc})` : '( )') : 'Suspect')}</span>${x.archive ? '<span class="up" style="color:#6b3fb0">ARCHIVE</span>' : ''}
+    <span class="L" style="font-size:1.2rem">${esc(x.kind === 'location' ? (x.loc ? `(${x.loc})` : '( )') : x.kind === 'other' ? 'All' : 'Suspect')}</span>${x.archive ? '<span class="up" style="color:#6b3fb0">ARCHIVE</span>' : ''}
     <div class="nm">${esc(x.kind === 'location' ? (x.title || locName(x.loc) || 'Location') : searchTitle(c, x))}</div><div class="t">${esc(searchInstruction(c, x).slice(0, 34))}</div></button>`).join('')}</div>`;
   const head = `<div class="panel folder" data-tab="Search cards">
     <p class="hint">One card for every suspect and every location that could be searched, including red herrings mentioned in responses.</p>
     ${tiles}
-    <div class="btns"><button class="btn small" data-act="addsearch" data-kind="location">+ Location</button><button class="btn small ghost" data-act="addsearch" data-kind="suspect">+ Suspect</button><button class="btn small ghost" data-act="fillsearch">Add missing cards</button></div>
-    <div class="hint">"Add missing cards" creates a card for each suspect, each place on your city plan and each (number) mentioned anywhere in the case.</div></div>`;
+    <div class="btns"><button class="btn small" data-act="addsearch" data-kind="location">+ Location</button><button class="btn small ghost" data-act="addsearch" data-kind="suspect">+ Suspect</button>${c.search.some(x => x.kind === 'other') ? '' : '<button class="btn small ghost" data-act="addsearch" data-kind="other">+ All other locations</button>'}<button class="btn small ghost" data-act="fillsearch">Add missing cards</button></div>
+    <div class="hint">"Add missing cards" creates a card for each suspect, each place on your city plan and each (number) mentioned anywhere in the case, plus the "All Other Locations" card the Chisel hands over when a detective searches anywhere else.</div></div>`;
   if (!s) return head;
   const i = c.search.indexOf(s), p = `search.${i}`;
   const targetOpts = s.action === 'mystery' ? [['', 'Choose']].concat(c.mystery.map((m, j) => [m.id, `Mystery card ${j + 1}${m.title ? ' · ' + m.title : ''}`]))
@@ -507,8 +507,8 @@ function searchStep() {
   return head + `<div class="split"><div class="panel">
     <h2>${esc(searchTitle(c, s) || 'New Search card')}</h2>
     <div class="btns"><button class="btn small ghost" data-act="movesearch" data-dir="-1" ${i === 0 ? 'disabled' : ''}>Move earlier</button><button class="btn small ghost" data-act="movesearch" data-dir="1" ${i === c.search.length - 1 ? 'disabled' : ''}>Move later</button><button class="btn small ghost" data-act="delsearch">Delete card</button></div>
-    <div class="row">${fSelect('Searching', `${p}.kind`, [['location', 'A location'], ['suspect', 'A suspect']], { rr: 1 })}
-    ${s.kind === 'location' ? fSelect('Location', `${p}.loc`, LOC_OPTS, { rr: 1 }) : fSelect('Suspect', `${p}.suspect`, cardOpts(k => k.type === 'suspect', 'Choose suspect'), { rr: 1 })}</div>
+    <div class="row">${fSelect('Searching', `${p}.kind`, [['location', 'A location'], ['suspect', 'A suspect'], ['other', 'All other locations']], { rr: 1 })}
+    ${s.kind === 'other' ? '' : s.kind === 'location' ? fSelect('Location', `${p}.loc`, LOC_OPTS, { rr: 1 }) : fSelect('Suspect', `${p}.suspect`, cardOpts(k => k.type === 'suspect', 'Choose suspect'), { rr: 1 })}</div>
     ${fText('Heading (leave blank for the default)', `${p}.title`, { ph: s.kind === 'location' ? 'Defaults to the location number' : 'Defaults to the suspect name' })}
     ${fArea('What the detective finds', `${p}.text`, { rows: 6, ph: 'You frisk Alice and find a bank receipt in her left pocket ...', hint: 'If this card is not archived, more than one detective will read it. Write it so it can happen again.' })}
     <div class="row">${fSelect('Result', `${p}.action`, [['none', 'Nothing more'], ['take', 'Take a Case card'], ['flip', 'Flip a Case card'], ['place', 'Flip a suspect and place them'], ['mystery', 'Reveal a Mystery card'], ['custom', 'Write my own instruction']], { rr: 1 })}
@@ -954,6 +954,7 @@ const ACTIONS = {
     const textLocs = [c.briefing.body, ...c.cards.map(k => k.text), ...c.mystery.map(m => m.text), ...allResponses(c).map(x => x.r.text), ...c.search.map(s => s.text)];
     textLocs.forEach(t => locRefs(t).forEach(n2 => locs.add(n2)));
     for (const loc of [...locs].sort((a, b) => a - b)) if (!c.search.some(x => x.kind === 'location' && Number(x.loc) === loc)) { const x = newSearch('location'); x.loc = loc; c.search.push(x); n++; }
+    if (!c.search.some(x => x.kind === 'other')) { c.search.push(newSearch('other')); n++; }
     toast(n ? `Added ${n} Search card${n > 1 ? 's' : ''}.` : 'Nothing missing.');
     changedStructure();
   },
