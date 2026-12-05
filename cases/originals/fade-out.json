@@ -1454,16 +1454,6 @@
    "solving": "You must identify the guilty SUSPECT, the murder WEAPON, and the suspect's MOTIVE.",
    "locations": [
     {
-     "loc": 29,
-     "name": "Hollywoodland Sign",
-     "label": "Crime scene"
-    },
-    {
-     "loc": 54,
-     "name": "L.A. General",
-     "label": "Morgue"
-    },
-    {
      "loc": 8,
      "name": "",
      "label": "Margo Calloway"
@@ -1477,9 +1467,19 @@
      "loc": 25,
      "name": "Grauman's",
      "label": "Premiere"
+    },
+    {
+     "loc": 29,
+     "name": "Hollywoodland Sign",
+     "label": "Crime scene"
+    },
+    {
+     "loc": 54,
+     "name": "L.A. General",
+     "label": "Morgue"
     }
    ],
-   "special": "When Rex Calloway is found, place Mystery card 1 over Case card A. Questions about Case card A are then about the dead man, Eddie Moss.\n\nMystery card 2 may be looked at as if it were a Case card.",
+   "special": "Detectives cannot use their Solve token until Mystery card 1 has been revealed.",
    "fontSize": 0
   },
   "epilogue": "Margo Calloway looked guilty from the start. A hundred-thousand-dollar policy, no tears and an identification made in under a minute. She knew at the morgue that the hands on that slab were Eddie Moss's, the only man in her life who had ever been kind to her. She said Rex's name anyway, because a dead Rex paid. That was a lie, not a murder.\n\nNick Danza had thirty thousand reasons and a .45 under his arm. But Nick's own dealers watched Rex Calloway lose at the Black Diamond until one in the morning, an hour after \"Rex\" was shot at the sign. Nick couldn't have killed a man who was sitting at his table.\n\nWhich brings us to Rex himself, alive in Bungalow 3 with a suitcase full of cash and a ticket to Mexico in a dead man's name. Walter Hask hid him and buried the report of a missing studio gun, because a dead star sells tickets and a scandal doesn't. Rex is a coward and Hask is a fixer. Neither pulled the trigger.\n\nThe trigger was pulled by someone who thought she was killing Rex Calloway. Ruby Vale signed a .38 out of the Fox armoury for a screen test and tore the page from the book. She left a postcard on the seat of Rex's convertible: the sign, midnight, come alone.\n\nBut Rex wasn't driving his car that night. Eddie Moss was, in Rex's tux, after standing in for him at the premiere. Eddie found the note and drove up to smooth things over, the way he always did. In the dark he didn't say a word; he never could do Rex's voice.\n\nRuby fired twice. She drove to Sunset Pier, threw the gun off the end and went home to learn her lines. She killed the one man on the lot who used to bring her coffee.\n\nRuby Vale shot Eddie Moss with a studio Smith & Wesson .38, out of jealousy and revenge against the man she thought he was.",
