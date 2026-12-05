@@ -637,8 +637,7 @@
       "id": "rfo040",
       "kind": "lie",
       "text": "\"A fan letter. Rex got a thousand of them a week.\"",
-      "look": "",
-      "sleuth": false
+      "look": ""
      }
     ],
     "card_J": [
@@ -1432,7 +1431,7 @@
    }
   ],
   "briefing": {
-   "body": "Pull up a chair. Rex Calloway is dead, and by lunchtime every paper in the country will say so.\nAt 12:20 this morning a patrol car found Rex's convertible at the lookout below the Hollywoodland Sign (29) (flip Case card A and place the crime scene marker at 29). Rex was behind the wheel in his premiere tux, shot twice, once in the face. There isn't much left of that famous mug to look at.\nHis wife, Margo Calloway, identified him at the L.A. General (54) morgue an hour later. She's back in the family bungalow at the Beverly Hills Hotel (8) (flip Case card B and place Margo's standee at 8). Dry-eyed, I'm told.\nBefore I'd finished my first coffee, Fox Studios had sent their man, Walter Hask (flip Case card C and place Hask's standee at 11). He's very keen we call it an accident, and he's at Fox Studios (11) making sure the papers agree.\nThe only thing in that car that wasn't Rex's was a torn postcard in the glovebox (flip Case card I). Somebody wanted a meeting.\nThe studio wants it tidy. The Chief wants it fast. I want it right. Don't make me choose.",
+   "body": "Sit down, all of you, and somebody shut that window. I can hear the newsboys from here, and they're all shouting the same name.\nRex Calloway is dead. My wife cried into her corn flakes this morning. Twelve pictures, and she's seen every one of them twice. Me, I fell asleep in the one with the submarine.\nAt 12:20 last night a patrol car found Rex's convertible at the lookout below the Hollywoodland Sign (29) (flip Case card A and place the crime scene marker at 29). He was behind the wheel in the tuxedo he wore to his own premiere, shot twice, once in the face. Whoever did it wanted that famous mug gone. There isn't enough left of it to put on a poster.\nHis wife, Margo Calloway, identified the body at the L.A. General (54) morgue an hour later. Took her under a minute, the attendant says. No tears. Some women don't cry in public. Some women don't cry. She's back in the family bungalow at the Beverly Hills Hotel (8) (flip Case card B and place Margo's standee at 8). Go easy, she's a widow. Go easy for about five minutes.\nBefore I'd finished my first coffee, Fox Studios had their man on my telephone: Walter Hask (flip Case card C and place Hask's standee at 11). His job is making trouble disappear, and he'd like this one to disappear as an accident with a firearm. He's at Fox Studios (11), writing tomorrow's headlines. I don't take dictation from studio fixers, and neither do you.\nThe only thing in that car that wasn't Rex's was a torn postcard in the glovebox (flip Case card I). Somebody wanted a meeting at midnight, and somebody got one.\nRex came straight up from his premiere at Grauman's (25), so somebody there got a good look at him. Get down to the morgue and read the coroner's report before the studio buries it. And Rex owed money all over town, by the sound of it. Follow the money and you'll find a few people who aren't sorry he's gone. If a snitch wants paying, the department won't miss a little scratch.\nThe studio wants it tidy. The Chief wants it fast. The papers want it yesterday. I want it right. Find out who put two bullets in that car.\nNow get out of my office.",
    "solving": "You must identify the guilty SUSPECT, the murder WEAPON, and the suspect's MOTIVE.",
    "locations": [
     {
@@ -1454,6 +1453,11 @@
      "loc": 11,
      "name": "",
      "label": "Walter Hask"
+    },
+    {
+     "loc": 25,
+     "name": "Grauman's",
+     "label": "Premiere"
     }
    ],
    "special": "When Rex Calloway is found, place Mystery card 1 over Case card A. Questions about Case card A are then about the dead man, Eddie Moss.\n\nMystery card 2 may be looked at as if it were a Case card.",

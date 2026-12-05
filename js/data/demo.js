@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612010022';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612050552';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -105,11 +105,13 @@ export function demoCase() {
   S('location', 22, 'The Stag & Bull is empty at this hour. The barman has never heard of Lenny Vance and would like you to leave.');
 
   c.briefing.body = [
-    'Sit down and listen, because I\'m only saying this once. At six this morning a maid at the Frostonya Apartment Hotel (32) found a trumpet player named Lenny "Sugar" Vance stone dead in his room (flip Case card A and place the crime scene marker at 32).',
-    'An empty bottle of sleeping pills says suicide. The coroner says the man\'s jaw was clenched like a bear trap. Sleeping pills don\'t do that.',
-    'Lenny played at Slapsy Maxie\'s (9) for Sal Moretti (flip Case card D and place Moretti\'s standee at 9). Word is Lenny owed him money and Sal is not the forgiving type.',
-    'His singer, Vera Lane, is holed up at the Chateau Marmont (26) (flip Case card B and place Vera\'s standee at 26). She was the last of the band to see him alive.',
-    'Find out who did it before the papers do.',
+    "Pull up a chair and keep your voice down. I've got a head like a cracked bell.",
+    "At six this morning a maid at the Frostonya Apartment Hotel (32) found a trumpet player named Lenny \"Sugar\" Vance stone dead in his room (flip Case card A and place the crime scene marker at 32). Empty bottle of sleeping pills on the nightstand, empty glass of gin beside it. Looks like a man who played his last set and went to bed for good.",
+    "Except the coroner's boy says Lenny's jaw was clenched like a bear trap and his back was arched like a drawn bow. Sleeping pills don't do that. Something else did.",
+    "Lenny blew horn at Slapsy Maxie's (9) for Sal Moretti (flip Case card D and place Moretti's standee at 9). Sal runs the floor for people whose names you don't say out loud, and word is Lenny owed him money. Sal is not a patient man. Be polite. Then be less polite.",
+    "His singer, Vera Lane, is holed up at the Chateau Marmont (26) (flip Case card B and place Vera's standee at 26). She was the last of the band to see him alive, and the desk clerk says she's been asking for train timetables with her breakfast. Folks don't plan a trip the day their sweetheart dies. Unless they planned it before.",
+    "Toss Lenny's room while it's still warm. Ask around the club. If a snitch wants paying, a little scratch works wonders.",
+    "It's a short song, detectives. Don't make it a long one. Find out who gave Lenny Vance his last encore.",
   ].join('\n');
   c.briefing.locations = [
     { loc: 32, name: 'Frostonya Apartment Hotel', label: 'Crime scene' },
