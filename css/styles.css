@@ -405,3 +405,8 @@ ul.pread .pk { font: 600 .66rem var(--label); letter-spacing: .08em; text-transf
 ul.pread .ptxt { font-family: var(--type); }
 ol.steps-list li { margin: .55rem 0; }
 .panel.folder { margin-top: 1.7rem; }
+
+/* Voiced briefing */
+.baudio { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: .5rem 0 1rem; font-size: .9rem; }
+.baudio span { font-weight: 700; }
+.baudio audio { width: 100%; max-width: 360px; height: 36px; }

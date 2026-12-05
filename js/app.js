@@ -1,21 +1,21 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612051550';
-import { KIT_ART } from './data/kit.js?v=202612051550';
-import { GUIDE } from './guide.js?v=202612051550';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612051634';
+import { KIT_ART } from './data/kit.js?v=202612051634';
+import { GUIDE } from './guide.js?v=202612051634';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612051550';
-import * as store from './store.js?v=202612051550';
+} from './model.js?v=202612051634';
+import * as store from './store.js?v=202612051634';
 import {
   fontsReady, kitThumb, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612051550';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612051550';
-import { buildPDF, PARTS, LEGAL } from './print.js?v=202612051550';
-import { demoCase } from './data/demo.js?v=202612051550';
-import { playView } from './play.js?v=202612051550';
+} from './render.js?v=202612051634';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612051634';
+import { buildPDF, PARTS, LEGAL } from './print.js?v=202612051634';
+import { demoCase } from './data/demo.js?v=202612051634';
+import { playView } from './play.js?v=202612051634';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -249,6 +249,7 @@ async function filesView() {
       ${x.status ? `<span class="status status-${x.status}" title="${esc(STATUS[x.status].note)}">${STATUS[x.status].label}</span>` : ''}
       <div class="tags">${x.difficulty ? `<span>${esc(x.difficulty)}</span>` : ''}${x.version ? `<span>Version ${esc(x.version)}</span>` : ''}${x.modes.map(m => `<span>${esc(m)}${m === 'Sleuth' ? ' (solo)' : ''}</span>`).join('')}</div>
       <p>${esc(x.blurb)}</p>
+      ${x.audio ? `<div class="baudio"><span>Briefing, read aloud</span><audio controls preload="none" src="${esc(x.audio)}"></audio></div>` : ''}
       ${x.requires ? `<p class="small"><strong>Needs:</strong> <a href="#/files" data-act="libjump" data-slug="${x.requires}">${esc(byslug[x.requires]?.title || x.requires)}</a></p>` : ''}
       ${x.kind === 'original' ? `<div class="btns">
           <a class="btn small red" href="#/play/lib/${x.slug}">Play</a>

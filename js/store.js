@@ -1,5 +1,5 @@
 // Browser storage (IndexedDB). Cases are JSON; pictures are Blobs in their own store.
-import { migrate, uid } from './model.js?v=202612051550';
+import { migrate, uid } from './model.js?v=202612051634';
 
 const DB = 'dcoa-case-builder';
 let dbp;

@@ -15,7 +15,8 @@
    "version": "1.2",
    "changes": [
     "1.1: Briefing rewritten in the Captain's voice, with leads to the morgue, Grauman's (25) and the money. Grauman's added to the locations of interest.",
-    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). The briefing's special rule no longer gives away that Rex is alive; Solve tokens are now locked until Mystery card 1 is revealed. Locations of interest sorted by number."
+    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). The briefing's special rule no longer gives away that Rex is alive; Solve tokens are now locked until Mystery card 1 is revealed. Locations of interest sorted by number.",
+    "Added a voiced recording of the briefing (Play page and Case files)."
    ],
    "playtests": [],
    "testNotes": [
@@ -39,7 +40,8 @@
     "Nick's alibi (\"at my tables till one\"): too big a giveaway, or overlooked?",
     "Lies: which ones did you use most? Was there a moment you wanted a lie that wasn't there? Note the suspect and card.",
     "Wrong guesses: did anyone accuse Rex, Nick, Margo or Hask, and why?"
-   ]
+   ],
+   "audio": "cases/originals/fade-out-briefing.mp3"
   },
   {
    "slug": "the-last-encore",
@@ -56,7 +58,8 @@
    "version": "1.2",
    "changes": [
     "1.1: Briefing rewritten in the Captain's voice, with the coroner's findings and leads to Lenny's room and the club.",
-    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). Shorter game as an introductory case (Classic mode runs two Days fewer). Locations of interest sorted by number."
+    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). Shorter game as an introductory case (Classic mode runs two Days fewer). Locations of interest sorted by number.",
+    "Added a voiced recording of the briefing (Play page and Case files)."
    ],
    "playtests": [],
    "testNotes": [
@@ -74,7 +77,8 @@
     "Vera's chloroform: did it work as a red herring?",
     "Three suspects: did you have enough lies to play with, and which suspect needs more?",
     "Solve: was the case solved too early? Note the day."
-   ]
+   ],
+   "audio": "cases/originals/the-last-encore-briefing.mp3"
   }
  ],
  "playtestsNeeded": 3

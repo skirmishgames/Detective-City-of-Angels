@@ -2,12 +2,12 @@
 import {
   LETTERS, CARD_TYPES, suspects, cardName, letterOf, cellResponses, orderedCell, searchTitle, searchInstruction,
   lookLine, locName, migrate, sleuthResponse,
-} from './model.js?v=202612051550';
+} from './model.js?v=202612051634';
 import {
   fontsReady, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
-} from './render.js?v=202612051550';
-import * as store from './store.js?v=202612051550';
-import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612051550';
+} from './render.js?v=202612051634';
+import * as store from './store.js?v=202612051634';
+import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612051634';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = (s, el = document) => el.querySelector(s);
@@ -27,6 +27,7 @@ async function loadGame(src, id) {
     const entry = lib.cases.find(x => x.slug === id);
     if (!entry?.data) throw new Error('That case is not in the case files.');
     c = (await fetch(entry.data, { cache: 'no-cache' }).then(r => r.json())).case;
+    if (entry.audio) c = { ...c, briefingAudio: entry.audio };
   } else {
     c = await store.getCase(id);
     if (!c) throw new Error('That case is not saved in this browser.');
@@ -180,6 +181,7 @@ function drawSetup() {
       <article class="paper briefing-read">
         <div class="bhead">CASE: ${esc(c.title)}${c.caseId ? ` <span class="cid">${esc(c.caseId)}</span>` : ''}</div>
         <div class="bkind">Detective briefing</div>
+        ${c.briefingAudio ? `<div class="baudio"><span>Listen to the Captain read it</span><audio controls preload="none" src="${esc(c.briefingAudio)}"></audio></div>` : ''}
         ${para(b.body)}
         <div class="bbox solve"><h3>Solving the case</h3>${para(b.solving)}
           ${b.locations?.length ? `<ul>${b.locations.filter(x => x.loc || x.name).map(x => `<li><strong>${esc(x.name || locName(x.loc))}${x.loc ? ` (${x.loc})` : ''}</strong> <em>${esc(x.label || '')}</em></li>`).join('')}</ul>` : ''}</div>
