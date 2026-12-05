@@ -1,9 +1,9 @@
 // Design checks based on the Case Design Guide's rules of thumb.
-import { LOCATIONS, DISTRICTS } from './data/locations.js?v=202612050552';
+import { LOCATIONS, DISTRICTS } from './data/locations.js?v=202612051544';
 import {
   LETTERS, suspects, cellResponses, allResponses, assignCodes, cardName, letterOf, locRefs, wordCount,
   searchInstruction, locLabel, MAX_CASE_CARDS, MAX_MYSTERY,
-} from './model.js?v=202612050552';
+} from './model.js?v=202612051544';
 
 export function districtsUsed(c) {
   const spots = placeNumbers(c);
@@ -89,6 +89,9 @@ export function runChecks(c, extra = {}) {
   const searchLocs = new Set(c.search.filter(s => s.kind === 'location' && s.loc).map(s => Number(s.loc)));
   for (const [n] of m) if (!searchLocs.has(n)) add('warn', 'search', `${locLabel(n)} is mentioned but has no Search card. Red herrings need one too.`);
   for (const s of sus) if (!c.search.some(x => x.kind === 'suspect' && x.suspect === s.id)) add('info', 'search', `${cardName(c, s)} has no Search card.`);
+  const others = c.search.filter(x => x.kind === 'other').length;
+  if (!others) add('info', 'search', 'No "All Other Locations" Search card. The Chisel hands it over when a detective searches a location with no card of its own (usually RECEIVE 1 SCRATCH).');
+  if (others > 1) add('warn', 'search', 'There is more than one "All Other Locations" Search card. Keep one.');
   const dups = c.search.filter(s => s.kind === 'location' && s.loc).map(s => s.loc).filter((v, i, a) => a.indexOf(v) !== i);
   if (dups.length) add('warn', 'search', `More than one Search card for location ${[...new Set(dups)].join(', ')}.`);
 

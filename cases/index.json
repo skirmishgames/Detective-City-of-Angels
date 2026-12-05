@@ -12,9 +12,10 @@
    "blurb": "Hollywood, 1946. Movie star Rex Calloway is found shot in his convertible below the Hollywoodland Sign, his famous face gone. His wife identified him in under a minute. The studio wants it called an accident.",
    "data": "cases/originals/fade-out.json",
    "cover": "cases/originals/fade-out.jpg",
-   "version": "1.1",
+   "version": "1.2",
    "changes": [
-    "1.1: Briefing rewritten in the Captain's voice, with leads to the morgue, Grauman's (25) and the money. Grauman's added to the locations of interest."
+    "1.1: Briefing rewritten in the Captain's voice, with leads to the morgue, Grauman's (25) and the money. Grauman's added to the locations of interest.",
+    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH) for searches anywhere without a card."
    ],
    "playtests": [],
    "testNotes": [
@@ -50,9 +51,10 @@
    "blurb": "A trumpet player is found dead in his hotel room next to an empty bottle of sleeping pills. The coroner says sleeping pills don't do that. A short case that shows every part of the system.",
    "data": "cases/originals/the-last-encore.json",
    "cover": "cases/originals/the-last-encore.jpg",
-   "version": "1.1",
+   "version": "1.2",
    "changes": [
-    "1.1: Briefing rewritten in the Captain's voice, with the coroner's findings and leads to Lenny's room and the club."
+    "1.1: Briefing rewritten in the Captain's voice, with the coroner's findings and leads to Lenny's room and the club.",
+    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH) for searches anywhere without a card."
    ],
    "playtests": [],
    "testNotes": [

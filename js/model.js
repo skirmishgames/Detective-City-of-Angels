@@ -1,5 +1,5 @@
 // Case data model, letters, response codes and text helpers.
-import { LOCATIONS } from './data/locations.js?v=202612050552';
+import { LOCATIONS } from './data/locations.js?v=202612051544';
 
 export const LETTERS = 'ABCDEFGHIJKL'.split('');
 export const MAX_CASE_CARDS = 12;
@@ -56,7 +56,11 @@ export function newCard(type = 'suspect') {
   };
 }
 
+// The one card handed over when a location with no Search card of its own is searched.
+export const OTHER_TEXT = 'You turn the place over and come up empty. On your way out, a local slips you a few bucks to keep your nose out of his business.';
+
 export function newSearch(kind = 'location') {
+  if (kind === 'other') return { ...newSearch('location'), kind, text: OTHER_TEXT, action: 'custom', instruction: 'RECEIVE 1 SCRATCH' };
   return {
     id: uid('srch'), kind, loc: '', suspect: '', title: '', text: '',
     action: 'none', target: '', place: '', instruction: '', archive: false,
@@ -165,6 +169,7 @@ export function searchInstruction(c, s) {
 export function searchTitle(c, s) {
   if (s.title) return s.title;
   if (s.kind === 'suspect') { const k = c.cards.find(x => x.id === s.suspect); return k ? k.name || 'Suspect' : 'Suspect'; }
+  if (s.kind === 'other') return 'All Other Locations';
   return s.loc ? String(s.loc) : '';
 }
 

@@ -2,12 +2,12 @@
 import {
   LETTERS, CARD_TYPES, suspects, cardName, letterOf, cellResponses, orderedCell, searchTitle, searchInstruction,
   lookLine, locName, migrate, sleuthResponse,
-} from './model.js?v=202612050552';
+} from './model.js?v=202612051544';
 import {
   fontsReady, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
-} from './render.js?v=202612050552';
-import * as store from './store.js?v=202612050552';
-import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612050552';
+} from './render.js?v=202612051544';
+import * as store from './store.js?v=202612051544';
+import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612051544';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = (s, el = document) => el.querySelector(s);
@@ -491,6 +491,7 @@ function makeGuess() {
 
 function doSearch(s, label) {
   const c = G.c;
+  if (!s) s = c.search.find(x => x.kind === 'other');
   if (!s) {
     overlay(`<div class="pwho">Search: ${esc(label)}</div><div class="pcard-text small">You search carefully, but there is nothing of interest here.</div>`);
     log(`Searched ${label}: nothing.`);
