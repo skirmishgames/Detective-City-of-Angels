@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612051544';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612051550';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -115,11 +115,11 @@ export function demoCase() {
     "It's a short song, detectives. Don't make it a long one. Find out who gave Lenny Vance his last encore.",
   ].join('\n');
   c.briefing.locations = [
-    { loc: 32, name: 'Frostonya Apartment Hotel', label: 'Crime scene' },
     { loc: 9, name: '', label: 'Sal Moretti' },
     { loc: 26, name: '', label: 'Vera Lane' },
+    { loc: 32, name: 'Frostonya Apartment Hotel', label: 'Crime scene' },
   ];
-  c.briefing.special = 'None. This is an example case made with Case Builder.';
+  c.briefing.special = 'This is a short introductory case. In Classic mode, place the Day marker on Day 5 with 4 detectives, Day 6 with 3 and Day 7 with 2.';
   c.epilogue = [
     'Vera Lane had reasons. Lenny swore he would ruin her record deal, and the chloroform in her purse looked bad. But chloroform puts people to sleep; it doesn\'t lock their jaws.',
     'Sal Moretti had reasons too. Two thousand of them. But dead men don\'t pay their debts, and Sal knew it.',

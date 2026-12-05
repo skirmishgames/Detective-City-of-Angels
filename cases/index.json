@@ -15,7 +15,7 @@
    "version": "1.2",
    "changes": [
     "1.1: Briefing rewritten in the Captain's voice, with leads to the morgue, Grauman's (25) and the money. Grauman's added to the locations of interest.",
-    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH) for searches anywhere without a card."
+    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). The briefing's special rule no longer gives away that Rex is alive; Solve tokens are now locked until Mystery card 1 is revealed. Locations of interest sorted by number."
    ],
    "playtests": [],
    "testNotes": [
@@ -29,7 +29,9 @@
     "Difficulty: does Veteran feel right?"
    ],
    "chiselNotes": [
+    "Setup: only Margo Calloway and Walter Hask start on the board. Punch Nick Danza, Ruby Vale and Rex Calloway but keep them in the tuckbox until a card places them.",
     "The twist: on which day did the detectives suspect the dead man was not Rex? Which clue did it: Nick's alibi, the coroner's report or the usher at Grauman's (25)?",
+    "Solve lock: did anyone want to solve before Mystery card 1 was out? On which day, and with which guess?",
     "Rex: on which day was he found at the Chateau Marmont (26), and through which route: the search of Hask or Lila Moss at (38)?",
     "Mystery card 1: did placing it over Case card A confuse anyone when they asked about card A afterwards?",
     "Ruby: did the postcard (card I, face up) point at her too early, or did the other suspects keep her in doubt?",
@@ -54,7 +56,7 @@
    "version": "1.2",
    "changes": [
     "1.1: Briefing rewritten in the Captain's voice, with the coroner's findings and leads to Lenny's room and the club.",
-    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH) for searches anywhere without a card."
+    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). Shorter game as an introductory case (Classic mode runs two Days fewer). Locations of interest sorted by number."
    ],
    "playtests": [],
    "testNotes": [
@@ -65,6 +67,8 @@
     "Epilogue: did it explain everything?"
    ],
    "chiselNotes": [
+    "Setup: only Vera Lane and Sal Moretti start on the board. Keep Dr. Pike's standee in the tuckbox until the search at L.A. General (54) places him.",
+    "Day limit: was the shorter game (Day 6 with 3 detectives) too tight or about right? Note the day it was solved.",
     "Dr. Pike: on which day was he found, and how: the pill bottle at the crime scene (32), Vera's lie or Moretti?",
     "Pike's office (48): once players knew about it, was the rat poison too easy to reach?",
     "Vera's chloroform: did it work as a red herring?",
