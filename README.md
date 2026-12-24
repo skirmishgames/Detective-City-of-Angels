@@ -64,6 +64,7 @@ Then open http://localhost:8765. Canvas features do not work from `file://`.
 
 ## Development
 
+- Cover art on the Case files and Play pages comes from each case's `art` list in `cases/index.json` (kit art keys). Use face-up cards only, so it gives nothing away.
 - Static site, no build step. ES modules in `js/`, kit images in `assets/kit/`, fonts in `fonts/`, jsPDF in `vendor/`.
 - `js/render.js` draws every card on canvas; `js/print.js` lays out the PDFs; `js/checks.js` holds the design checks.
 - `js/data/locations.js` holds the 100 map locations, their districts and their position on the City Planning Guide.
