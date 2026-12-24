@@ -410,3 +410,79 @@ ol.steps-list li { margin: .55rem 0; }
 .baudio { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: .5rem 0 1rem; font-size: .9rem; }
 .baudio span { font-weight: 700; }
 .baudio audio { width: 100%; max-width: 360px; height: 36px; }
+
+/* dark mode: link colour must not repaint buttons (gold on gold hid the label) */
+[data-theme="dark"] a.btn { color: var(--accent-ink); }
+[data-theme="dark"] a.btn.ghost { color: var(--ink); }
+[data-theme="dark"] a.btn.red { color: #fff; }
+
+/* icons */
+.ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tabs a { display: flex; align-items: center; gap: .4rem; }
+.tabs a.on .ic { color: var(--red); }
+.steps a { display: flex; align-items: center; gap: .3rem; }
+.steps a .n { margin-right: 0; }
+@media (max-width: 640px) {
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; padding: .3rem .4rem 0; }
+  .tabs a { flex-direction: column; gap: .15rem; padding: .4rem .1rem; font-size: .7rem; letter-spacing: .05em; justify-content: center; }
+  .tabs a .ic { width: 22px; height: 22px; }
+}
+
+/* kit art: polaroids beside page titles */
+main > h1 { display: flex; align-items: flex-end; min-height: 92px; gap: 0; padding-bottom: .3rem; border-bottom: 1px dashed var(--line); }
+main > h1::before, main > h1::after {
+  content: ""; flex: none; width: 74px; height: 73px; border: 4px solid #fbf8ef; border-bottom-width: 12px;
+  background: #3a3128 center top / cover; box-shadow: 0 3px 9px rgba(0,0,0,.35); display: none;
+}
+main > h1::before { order: 2; margin-left: auto; transform: rotate(-6deg); }
+main > h1::after { order: 3; transform: rotate(5deg) translateY(3px); margin: 0 .3rem 0 -10px; }
+body[data-tab="files"] main > h1::before { display: block; background-image: url(../assets/kit/thumbs/Male_Gangster2.webp); }
+body[data-tab="files"] main > h1::after { display: block; background-image: url(../assets/kit/thumbs/Female_Actress.webp); }
+body[data-tab="play"] main > h1::before { display: block; background-image: url(../assets/kit/thumbs/Female_FortuneTeller.webp); }
+body[data-tab="play"] main > h1::after { display: block; background-image: url(../assets/kit/thumbs/Male_Shady.webp); }
+body[data-tab="cases"] main > h1::before { display: block; background-image: url(../assets/kit/thumbs/TornPostcard.webp); }
+body[data-tab="cases"] main > h1::after { display: block; background-image: url(../assets/kit/thumbs/Luger.webp); }
+body[data-tab="print"] main > h1::before { display: block; background-image: url(../assets/kit/thumbs/Female_Business.webp); }
+body[data-tab="print"] main > h1::after { display: block; background-image: url(../assets/kit/thumbs/Car.webp); }
+body[data-tab="submit"] main > h1::before { display: block; background-image: url(../assets/kit/thumbs/Money.webp); }
+body[data-tab="submit"] main > h1::after { display: block; background-image: url(../assets/kit/thumbs/Female_Smoker.webp); }
+body[data-tab="about"] main > h1::before { display: block; background-image: url(../assets/kit/thumbs/Male_Doctor.webp); }
+body[data-tab="about"] main > h1::after { display: block; background-image: url(../assets/kit/thumbs/Female_Swimmer.webp); }
+.empty::before {
+  content: ""; display: block; width: 90px; height: 96px; margin: 0 auto .9rem; transform: rotate(-4deg);
+  border: 5px solid #fbf8ef; border-bottom-width: 16px; box-shadow: 0 3px 9px rgba(0,0,0,.35);
+  background: #3a3128 url(../assets/kit/thumbs/Male_Detective.webp) center top / cover;
+}
+
+/* suspect line-up */
+.lineup { display: flex; justify-content: center; padding: .3rem .4rem .5rem; }
+.lineup img {
+  width: 84px; height: 82px; object-fit: cover; object-position: top; border: 4px solid #fbf8ef; border-bottom-width: 14px;
+  background: #3a3128; box-shadow: 0 4px 10px rgba(0,0,0,.4); transform: rotate(-4deg); margin-left: -6px;
+}
+.lineup img:nth-child(even) { transform: rotate(4deg) translateY(5px); }
+.hero { background: radial-gradient(ellipse at 85% 0%, rgba(217,178,92,.28), transparent 55%), linear-gradient(115deg, #141820, #2f3f57); }
+.hero .lineup { margin-top: .8rem; }
+.hero .lineup img { width: 18%; max-width: 100px; height: auto; aspect-ratio: 1; }
+@media (min-width: 900px) {
+  .hero { padding-right: 500px; min-height: 210px; }
+  .hero .lineup { position: absolute; right: 1.2rem; bottom: 1rem; width: 460px; margin: 0; }
+  .hero .lineup img { width: 92px; }
+  .hero .stamp { right: auto; left: 40%; }
+}
+.libcard { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.libcard > .lineup { background: repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0 6px, transparent 6px 12px), var(--bg2); border-radius: 6px; padding: .8rem .4rem .9rem; }
+.playlist .lineup { float: right; padding: 0 .2rem; }
+.playlist .lineup img { width: 40px; height: 39px; border-width: 2px; border-bottom-width: 6px; }
+.playlist li { display: flow-root; min-height: 56px; }
+
+/* city map zoom */
+.mapzoom { margin-bottom: .5rem; }
+.mapscroll.zoom { overflow: auto; max-height: 70vh; border-radius: 8px; }
+.mapscroll.zoom .map { width: 280%; }
+
+/* touch targets */
+@media (pointer: coarse) {
+  .btn.small, .chip, .steps a, .seg button, .resp select { min-height: 40px; }
+  .btn { min-height: 42px; }
+}

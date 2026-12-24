@@ -1,21 +1,22 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612051634';
-import { KIT_ART } from './data/kit.js?v=202612051634';
-import { GUIDE } from './guide.js?v=202612051634';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612242034';
+import { KIT_ART } from './data/kit.js?v=202612242034';
+import { STEP_ICONS } from './icons.js?v=202612242034';
+import { GUIDE } from './guide.js?v=202612242034';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612051634';
-import * as store from './store.js?v=202612051634';
+} from './model.js?v=202612242034';
+import * as store from './store.js?v=202612242034';
 import {
   fontsReady, kitThumb, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612051634';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612051634';
-import { buildPDF, PARTS, LEGAL } from './print.js?v=202612051634';
-import { demoCase } from './data/demo.js?v=202612051634';
-import { playView } from './play.js?v=202612051634';
+} from './render.js?v=202612242034';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612242034';
+import { buildPDF, PARTS, LEGAL } from './print.js?v=202612242034';
+import { demoCase } from './data/demo.js?v=202612242034';
+import { playView } from './play.js?v=202612242034';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -114,6 +115,7 @@ async function route() {
   const { tab, sub, rest } = parseHash();
   state.tab = ['guide', 'files', 'play', 'cases', 'build', 'print', 'submit', 'about'].includes(tab) ? tab : 'guide';
   state.playParts = rest;
+  document.body.dataset.tab = state.tab;
   if (state.tab === 'build' && sub) state.step = STEPS.some(s => s[0] === sub) ? sub : 'story';
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === state.tab));
   render();
@@ -134,7 +136,12 @@ function render() {
   else view.innerHTML = buildView();
   afterRender();
 }
+function showActiveStep() {
+  const bar = $('.steps', view), on = bar && $('a.on', bar);
+  if (on) bar.scrollLeft += on.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - on.offsetWidth) / 2;
+}
 function afterRender() {
+  showActiveStep();
   schedulePreviews(0);
   if (state.tab === 'build' && state.step === 'checks') runCheckView();
 }
@@ -143,11 +150,13 @@ function updatePill() {
 }
 
 // ---------- guide ----------
+const lineup = keys => `<div class="lineup" aria-hidden="true">${keys.map(k => `<img src="${kitThumb(k)}" alt="">`).join('')}</div>`;
 function guideView() {
   return `<div class="hero"><span class="stamp">Case open</span>
     <h1>Write your own case</h1>
     <p>A step-by-step guide to designing a case for <em>Detective: City of Angels</em>, with the tools to write it, lay out every card and print a playable set.</p>
     <div class="btns"><a class="btn" href="#/build/story">Start building</a><a class="btn ghost" style="color:#f4ecd8;border-color:#f4ecd8" href="#/play">Play a case</a></div>
+    ${lineup(['Male_Detective', 'Female_Singer', 'Male_Gangster', 'SmithWesson', 'Female_HighSociety'])}
   </div>
   <div class="guide-grid">
     <nav class="toc panel" aria-label="Guide contents"><span class="lbl">Contents</span><ol>${GUIDE.map(g => `<li><a href="#/guide/${g.id}">${esc(g.title)}</a></li>`).join('')}</ol></nav>
@@ -241,7 +250,7 @@ async function filesView() {
   const nStatus = k => list.filter(x => (libFilter === 'all' || x.kind === libFilter) && (!k || x.status === k)).length;
   const byslug = Object.fromEntries(list.map(x => [x.slug, x]));
   const card = x => `<article class="libcard" id="lib-${x.slug}">
-    <img class="cover" loading="lazy" src="${esc(x.cover)}" alt="Briefing for ${esc(x.title)}">
+    ${x.art?.length ? lineup(x.art) : `<img class="cover" loading="lazy" src="${esc(x.cover)}" alt="Briefing for ${esc(x.title)}">`}
     <div class="libbody">
       <div class="libkind ${x.kind}">${x.kind === 'original' ? 'Case Builder original' : 'Fan case'}</div>
       <h3>${esc(x.title)}</h3>
@@ -351,7 +360,7 @@ async function submitView() {
 
 // ---------- build ----------
 function buildView() {
-  const steps = `<nav class="steps" aria-label="Build steps">${STEPS.map(([k, l], i) => `<a href="#/build/${k}" class="${state.step === k ? 'on' : ''}"><span class="n">${i + 1}</span>${l}</a>`).join('')}</nav>`;
+  const steps = `<nav class="steps" aria-label="Build steps">${STEPS.map(([k, l], i) => `<a href="#/build/${k}" class="${state.step === k ? 'on' : ''}"><span class="n">${i + 1}</span>${STEP_ICONS[k]}${l}</a>`).join('')}</nav>`;
   const fn = { story: storyStep, city: cityStep, cards: cardsStep, responses: responsesStep, search: searchStep, mystery: mysteryStep, checks: checksStep, epilogue: epilogueStep, briefing: briefingStep }[state.step] || storyStep;
   const guideLink = { story: 'story', city: 'city', cards: 'cards', responses: 'responses', search: 'search', mystery: 'anatomy', checks: 'checks', epilogue: 'epilogue', briefing: 'briefing' }[state.step];
   return steps + fn() + `<p class="small"><a href="#/guide/${guideLink}">Read the guide for this step</a></p>`;
@@ -385,6 +394,7 @@ function storyStep() {
   <div class="panel"><h2>Designer notes</h2>${fArea('Notes for yourself or the Chisel', 'notes', { rows: 5 })}</div>`;
 }
 
+let mapZoomed = false;
 function cityStep() {
   const c = state.c;
   const used = new Set(placeNumbers(c));
@@ -395,10 +405,11 @@ function cityStep() {
   return `<div class="split"><div>
     <div class="panel folder" data-tab="City planning guide">
       <p class="hint">Tap a number on the map to add it to your plan. Red boxes are places the case uses.</p>
-      <div class="map"><img src="assets/kit/templates/city_planner.jpg" alt="City planning map of Los Angeles with numbered locations">
+      <button type="button" class="btn small ghost mapzoom" data-act="mapzoom" aria-pressed="${mapZoomed}">${mapZoomed ? 'Whole map' : 'Zoom in'}</button>
+      <div class="mapscroll${mapZoomed ? ' zoom' : ''}"><div class="map"><img src="assets/kit/templates/city_planner.jpg" alt="City planning map of Los Angeles with numbered locations">
       ${LOCATIONS.map(l => `<button type="button" class="hot${used.has(l.n) ? ' used' : ''}" style="left:${l.xy[0] * 100}%;top:${l.xy[1] * 100}%" title="${l.n} · ${esc(l.names.join(' / '))} (${l.districts.join(', ')})" data-act="addplace" data-loc="${l.n}" aria-label="Location ${l.n}"></button>`).join('')}
       ${[...labels].map(([n, t]) => { const l = LOCATIONS[n - 1]; return `<span class="pin" style="left:${l.xy[0] * 100}%;top:${l.xy[1] * 100}%">${esc(t)}</span>`; }).join('')}
-      </div>
+      </div></div>
       <div class="dist">${DISTRICTS.map(d => `<span class="${ds.includes(d) ? 'on' : ''}">${d}</span>`).join('')}</div>
       <p class="small ${ds.length > 4 ? '' : 'muted'}">${ds.length} district${ds.length === 1 ? '' : 's'} in use. ${ds.length > 4 ? '<strong>Too spread out: keep it to four.</strong>' : 'Keep it to four at most, including Central L.A.'} Spots on a district border count toward whichever district you already use.</p>
     </div>
@@ -471,7 +482,7 @@ function responsesStep() {
         <span class="seg"><button type="button" class="useful${r.kind === 'useful' ? ' on' : ''}" data-act="kind" data-s="${s.id}" data-k="${k.id}" data-r="${r.id}" data-v="useful">Most useful</button><button type="button" class="lie${r.kind !== 'useful' ? ' on' : ''}" data-act="kind" data-s="${s.id}" data-k="${k.id}" data-r="${r.id}" data-v="lie">Lie / misdirection</button></span>
         <select data-bind="${path}.look" aria-label="Look at a card">${lookOpts.map(([v, l]) => `<option value="${esc(v)}"${v === (r.look || '') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
         <button type="button" class="btn small ghost" data-act="delresp" data-s="${s.id}" data-k="${k.id}" data-r="${r.id}">Delete</button></div>
-        <textarea data-bind="${path}.text" rows="3" placeholder="${r.kind === 'useful' ? 'Always true. Never a confession from the killer.' : 'A lie, or a truth that points the wrong way.'}">${esc(r.text)}</textarea></div>`; }).join('')}
+        <textarea data-bind="${path}.text" rows="3" aria-label="Response ${codes.get(r.id) || ''}" placeholder="${r.kind === 'useful' ? 'Always true. Never a confession from the killer.' : 'A lie, or a truth that points the wrong way.'}">${esc(r.text)}</textarea></div>`; }).join('')}
       <div class="btns"><button class="btn small" data-act="addresp" data-s="${s.id}" data-k="${k.id}" data-v="useful" ${u ? 'disabled' : ''}>+ Most useful</button><button class="btn small ghost" data-act="addresp" data-s="${s.id}" data-k="${k.id}" data-v="lie">+ Lie / misdirection</button></div>
     </div></div>`;
   }).join('');
@@ -626,7 +637,7 @@ function printView() {
     </div>
     <p class="small muted">These open your browser's print dialog. Choose "Save as PDF" to keep a copy.</p>
   </div>
-  <div class="panel"><h2>Back up</h2><p class="hint">Save the whole case, pictures included, as a file. Restore it from the Cases tab on any device.</p><button class="btn ghost" data-act="export" data-id="${c.id}">Download backup</button></div>`;
+  <div class="panel"><h2>Back up</h2><p class="hint">Save the whole case, pictures included, as a file. Restore it from the My cases tab on any device.</p><button class="btn ghost" data-act="export" data-id="${c.id}">Download backup</button></div>`;
 }
 
 function docHTML(kind, c = state.c) {
@@ -869,6 +880,12 @@ const ACTIONS = {
     const list = getPath(state.c, p) || [];
     setPath(state.c, p, list.includes(m) ? list.filter(x => x !== m) : [...list, m]);
     el.classList.toggle('on'); scheduleSave();
+  },
+  mapzoom(el) {
+    mapZoomed = !mapZoomed;
+    el.nextElementSibling.classList.toggle('zoom', mapZoomed);
+    el.textContent = mapZoomed ? 'Whole map' : 'Zoom in';
+    el.setAttribute('aria-pressed', mapZoomed);
   },
   addalt() { state.c.alternates.push({ suspect: '', weapon: '', motives: [], note: '' }); changedStructure(); },
   delalt(el) { state.c.alternates.splice(+el.dataset.i, 1); changedStructure(); },

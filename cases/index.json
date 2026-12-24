@@ -41,7 +41,13 @@
     "Lies: which ones did you use most? Was there a moment you wanted a lie that wasn't there? Note the suspect and card.",
     "Wrong guesses: did anyone accuse Rex, Nick, Margo or Hask, and why?"
    ],
-   "audio": "cases/originals/fade-out-briefing.mp3"
+   "audio": "cases/originals/fade-out-briefing.mp3",
+   "art": [
+    "Male_Detective",
+    "Female_HighSociety",
+    "Male_Christas",
+    "TornPostcard"
+   ]
   },
   {
    "slug": "the-last-encore",
@@ -78,7 +84,12 @@
     "Three suspects: did you have enough lies to play with, and which suspect needs more?",
     "Solve: was the case solved too early? Note the day."
    ],
-   "audio": "cases/originals/the-last-encore-briefing.mp3"
+   "audio": "cases/originals/the-last-encore-briefing.mp3",
+   "art": [
+    "Male_Shady",
+    "Female_Singer",
+    "Male_Gangster"
+   ]
   }
  ],
  "playtestsNeeded": 3
