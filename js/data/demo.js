@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612250043';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612250045';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -28,6 +28,7 @@ export function demoCase() {
     '- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.',
     '- Pike visited Lenny that night "to bring more pills", laced his gin with strychnine, and left the sleeping pills behind to make it look like suicide.',
     '- Pike took the poison tin back to his office in the Bradbury Building (48).',
+    '- Lenny kept his record of Pike\'s payments in his horn case at Slapsy Maxie\'s (9).',
   ].join('\n');
   c.solution = { suspect: C.id, weapon: E.id, motives: ['To Keep a Secret', 'Money/Greed'] };
   c.alternates = [
@@ -36,6 +37,7 @@ export function demoCase() {
   ];
   c.questions = [
     { text: 'How will players find Dr. Pike?', by: 'Vera on Lenny (lie), Moretti on Lenny, search (32)', done: true },
+    { text: 'How will players learn about the blackmail?', by: 'Note at (32) points to the horn case, search (9)', done: true },
     { text: 'How will players learn about the Bradbury Building office (48)?', by: 'Moretti on Pike, search of Pike', done: true },
   ];
   c.places = [
@@ -97,9 +99,9 @@ export function demoCase() {
   S('suspect', B.id, 'She lets you look through her purse with a bored sigh. Lipstick, a contract from a record label and a little brown bottle in a silk handkerchief.', 'take', F.id, { archive: true });
   S('suspect', C.id, 'His black bag holds the usual: stethoscope, sleeping pills, a prescription pad and a key ring with a tag for an office in the Bradbury Building (48). He takes the keys back.');
   S('suspect', D.id, 'Moretti spreads his arms. "Go ahead." A roll of bills, a pistol permit and a betting slip. Nothing you can use.');
-  S('location', 32, 'Lenny\'s room smells of gin. An empty pill bottle on the nightstand is labelled "Dr. H. Pike, L.A. General (54)". Under the mattress, a notebook of payments: "H.P. $200".', 'take', G.id, { archive: true });
+  S('location', 32, 'Lenny\'s room smells of gin. An empty pill bottle on the nightstand is labelled "Dr. H. Pike, L.A. General (54)". Under the mattress, five crisp twenties and a note in Lenny\'s hand: "The book stays in the horn case."');
   S('location', 26, 'Vera\'s suite is all packed boxes and train timetables. Somebody is leaving town in a hurry.');
-  S('location', 9, 'The band is rehearsing without a trumpet. The bartender says Moretti and Lenny shouted at each other two nights ago. "Then Lenny\'s doctor came by and calmed him down."');
+  S('location', 9, 'The band is rehearsing without a trumpet. Lenny\'s horn case is still under the piano at Slapsy Maxie\'s. In the lining is a little black book: "H.P., $200, every Friday." The bartender whistles. "So that\'s why his doctor always looked sick."', 'take', G.id, { archive: true });
   S('location', 54, 'The nurse at the front desk points you down the corridor to a man in a pressed suit, checking his watch.', 'place', C.id, { place: 54, archive: true });
   S('location', 48, 'Pike\'s office is neat as a pin. In the bottom drawer, behind the medical journals, is a dented tin of rat poison.', 'take', E.id, { archive: true });
   S('other', '', 'Nobody here knew Lenny Vance or wants to. A cab driver who nearly ran you down presses a bill into your hand to forget all about it.', 'custom', '', { instruction: 'RECEIVE 1 SCRATCH' });

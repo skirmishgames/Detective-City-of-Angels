@@ -11,7 +11,7 @@
   "caseId": "CB-01",
   "author": "Ivan & Claude",
   "difficulty": "Gumshoe",
-  "outline": "- Lenny Vance, trumpet player, is found dead in his room at the Frostonya Apartment Hotel (32). It looks like he swallowed a bottle of sleeping pills.\n- Lenny got his pills from Dr. Harold Pike, who also writes prescriptions for Moretti's people. Lenny found out and blackmailed Pike.\n- Vera Lane is leaving the band for a record deal. Lenny threatened to tell the label about her past. She keeps chloroform for her \"migraines\" and to calm the club girls; it is a red herring.\n- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.\n- Pike visited Lenny that night \"to bring more pills\", laced his gin with strychnine, and left the sleeping pills behind to make it look like suicide.\n- Pike took the poison tin back to his office in the Bradbury Building (48).",
+  "outline": "- Lenny Vance, trumpet player, is found dead in his room at the Frostonya Apartment Hotel (32). It looks like he swallowed a bottle of sleeping pills.\n- Lenny got his pills from Dr. Harold Pike, who also writes prescriptions for Moretti's people. Lenny found out and blackmailed Pike.\n- Vera Lane is leaving the band for a record deal. Lenny threatened to tell the label about her past. She keeps chloroform for her \"migraines\" and to calm the club girls; it is a red herring.\n- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.\n- Pike visited Lenny that night \"to bring more pills\", laced his gin with strychnine, and left the sleeping pills behind to make it look like suicide.\n- Pike took the poison tin back to his office in the Bradbury Building (48).\n- Lenny kept his record of Pike's payments in his horn case at Slapsy Maxie's (9).",
   "notes": "",
   "solution": {
    "suspect": "cardz5i9w1ffzl",
@@ -50,6 +50,11 @@
    {
     "text": "How will players learn about the Bradbury Building office (48)?",
     "by": "Moretti on Pike, search of Pike",
+    "done": true
+   },
+   {
+    "text": "How will players learn about the blackmail?",
+    "by": "Note at (32) points to the horn case, search (9)",
     "done": true
    }
   ],
@@ -506,12 +511,12 @@
     "loc": 32,
     "suspect": "",
     "title": "",
-    "text": "Lenny's room smells of gin. An empty pill bottle on the nightstand is labelled \"Dr. H. Pike, L.A. General (54)\". Under the mattress, a notebook of payments: \"H.P. $200\".",
-    "action": "take",
-    "target": "cardx7jdf1gfzl",
+    "text": "Lenny's room smells of gin. An empty pill bottle on the nightstand is labelled \"Dr. H. Pike, L.A. General (54)\". Under the mattress, five crisp twenties and a note in Lenny's hand: \"The book stays in the horn case.\"",
+    "action": "none",
+    "target": "",
     "place": "",
     "instruction": "",
-    "archive": true,
+    "archive": false,
     "image": {
      "src": "",
      "zoom": 1,
@@ -544,12 +549,12 @@
     "loc": 9,
     "suspect": "",
     "title": "",
-    "text": "The band is rehearsing without a trumpet. The bartender says Moretti and Lenny shouted at each other two nights ago. \"Then Lenny's doctor came by and calmed him down.\"",
-    "action": "none",
-    "target": "",
+    "text": "The band is rehearsing without a trumpet. Lenny's horn case is still under the piano at Slapsy Maxie's. In the lining is a little black book: \"H.P., $200, every Friday.\" The bartender whistles. \"So that's why his doctor always looked sick.\"",
+    "action": "take",
+    "target": "cardx7jdf1gfzl",
     "place": "",
     "instruction": "",
-    "archive": false,
+    "archive": true,
     "image": {
      "src": "",
      "zoom": 1,
