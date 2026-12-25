@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612242034';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612250043';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -57,12 +57,12 @@ export function demoCase() {
   R(B, A, 'lie', '"He was sick. His doctor kept him on pills just to sleep. Some quack up at L.A. General (54)." She dabs her eyes.');
   R(B, A, 'lie', '"Ask Sal Moretti what he said to Lenny the night before. In front of the whole band."');
   R(B, B, 'useful', '"I signed with a record label last week. Lenny didn\'t take it well. That\'s not a crime."');
-  R(B, C, 'useful', '"Pike? Lenny\'s doctor. Came to the club with a black bag full of something for everybody."');
+  R(B, C, 'useful', '"Pike? Lenny\'s doctor. He was coming up the stairs at the Frostonya when I left that night, black bag and all."');
   R(B, D, 'useful', '"Sal is all bark. He wanted his money, and a dead man doesn\'t pay."');
   R(B, D, 'lie', '"Sal told Lenny he\'d end up face down in the Stag & Bull (22) if he didn\'t pay up."');
   R(B, E, 'useful', '"Rat poison? Detective, I sing for a living. I don\'t even cook."');
   R(B, F, 'useful', 'She goes pale. "It helps my headaches. A few drops on a handkerchief. I never gave Lenny a drop of it."');
-  R(B, F, 'lie', '"That\'s not mine. Half the girls at Maxie\'s use it to sleep. Ask Sal where he gets it."');
+  R(B, F, 'lie', '"Sal gave me that. Said it helps a girl sleep. Ask him where he gets it, and who else he\'s given it to."');
   R(B, G, 'useful', '"So that\'s why Pike kept coming around. Lenny said the doctor would pay for his new horn."');
   // Pike
   R(C, A, 'useful', '"A tragic case. He relied on barbiturates to sleep. I warned him about mixing them with gin." He checks his watch.');
@@ -102,7 +102,7 @@ export function demoCase() {
   S('location', 9, 'The band is rehearsing without a trumpet. The bartender says Moretti and Lenny shouted at each other two nights ago. "Then Lenny\'s doctor came by and calmed him down."');
   S('location', 54, 'The nurse at the front desk points you down the corridor to a man in a pressed suit, checking his watch.', 'place', C.id, { place: 54, archive: true });
   S('location', 48, 'Pike\'s office is neat as a pin. In the bottom drawer, behind the medical journals, is a dented tin of rat poison.', 'take', E.id, { archive: true });
-  S('other', '', 'Nobody here knew Lenny Vance or wants to. A cab driver swears he once drove a trumpet player to the Frostonya and charges you for the story.', 'custom', '', { instruction: 'RECEIVE 1 SCRATCH' });
+  S('other', '', 'Nobody here knew Lenny Vance or wants to. A cab driver who nearly ran you down presses a bill into your hand to forget all about it.', 'custom', '', { instruction: 'RECEIVE 1 SCRATCH' });
   S('location', 22, 'The Stag & Bull is empty at this hour. The barman has never heard of Lenny Vance and would like you to leave.');
 
   c.briefing.body = [
@@ -124,7 +124,7 @@ export function demoCase() {
     'Vera Lane had reasons. Lenny swore he would ruin her record deal, and the chloroform in her purse looked bad. But chloroform puts people to sleep; it doesn\'t lock their jaws.',
     'Sal Moretti had reasons too. Two thousand of them. But dead men don\'t pay their debts, and Sal knew it.',
     'The man with the most to lose was the one who walked in carrying a black bag. Lenny had found out that Dr. Harold Pike wrote prescriptions for Moretti\'s men, and he wanted $200 a week to keep quiet.',
-    'That night Pike brought Lenny a fresh bottle of sleeping pills and poured him a gin laced with strychnine. He left the empty pill bottle on the nightstand and took the tin back to his office in the Bradbury Building.',
+    'That night Pike brought Lenny a fresh bottle of sleeping pills and poured him a gin laced with strychnine. Vera passed him on the stairs. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.',
     'Dr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.',
   ].join('\n\n');
   void uid; void A;

@@ -1,9 +1,9 @@
 // Design checks based on the Case Design Guide's rules of thumb.
-import { LOCATIONS, DISTRICTS } from './data/locations.js?v=202612242034';
+import { LOCATIONS, DISTRICTS } from './data/locations.js?v=202612250043';
 import {
   LETTERS, suspects, cellResponses, allResponses, assignCodes, cardName, letterOf, locRefs, wordCount,
   searchInstruction, locLabel, MAX_CASE_CARDS, MAX_MYSTERY,
-} from './model.js?v=202612242034';
+} from './model.js?v=202612250043';
 
 export function districtsUsed(c) {
   const spots = placeNumbers(c);

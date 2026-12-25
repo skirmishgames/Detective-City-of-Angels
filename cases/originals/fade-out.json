@@ -11,7 +11,7 @@
   "caseId": "CB-02",
   "author": "Ivan & Claude",
   "difficulty": "Veteran",
-  "outline": "- Rex Calloway, Fox Studios' leading man, owes bookie Nick Danza $30,000 and is drinking himself out of work.\n- Fixer Walter Hask uses Rex's stunt double, Eddie Moss, to stand in for Rex at public appearances when Rex is not presentable.\n- Rex dumped his co-star and lover Ruby Vale and had her cut from his next picture, Midnight Run.\n- Ruby signs a .38 out of the Fox prop armoury for a screen test, tears out the sign-out page and leaves a postcard on the seat of Rex's convertible: the sign, midnight.\n- Premiere night: Eddie, as Rex, attends Grauman's (25) with Margo, then drives Rex's car. The real Rex is losing at the Black Diamond (34) until 1 a.m.\n- Eddie finds the note and goes to the Hollywoodland Sign (29) to smooth it over. In the dark Ruby takes him for Rex and shoots him twice, once in the face.\n- Ruby throws the gun off Sunset Pier (15) at 12:51 a.m. Nick's man Sid sees her red roadster.\n- Margo identifies the body as Rex at L.A. General (54), knowing it is Eddie. Rex's death pays her $100,000.\n- Hask learns the truth, hides Rex at the Chateau Marmont (26) as 'Mr. Moss' and tells the prop master to forget the missing gun.\n- Rex packs to flee to Mexico on Eddie's name.",
+  "outline": "- Rex Calloway, Fox Studios' leading man, owes bookie Nick Danza $30,000 and is drinking himself out of work.\n- Fixer Walter Hask uses Rex's stunt double, Eddie Moss, to stand in for Rex at public appearances when Rex is not presentable.\n- Rex dumped his co-star and lover Ruby Vale and had her cut from his next picture, Midnight Run.\n- Ruby signs a .38 out of the Fox prop armoury for a screen test, tears out the sign-out page and leaves a postcard on the seat of Rex's convertible: the sign, midnight.\n- Premiere night: Eddie, as Rex, attends Grauman's (25) with Margo, then drives Rex's car. The real Rex is losing at the Black Diamond (34) until 1 a.m.\n- Eddie finds the note and goes to the Hollywoodland Sign (29) to smooth it over. In the dark Ruby takes him for Rex and shoots him twice, once in the face.\n- Ruby throws the gun off Sunset Pier (15) at 12:51 a.m. Nick's man Sid sees her red roadster.\n- Margo identifies the body as Rex at L.A. General (54), knowing it is Eddie. Rex's death pays her $100,000.\n- Hask learns the truth, hides Rex in the bungalow the studio keeps at the Chateau Marmont (26) under the name 'Mr. Moss', and tells the prop master to forget the missing gun.\n- Rex packs to flee to Mexico on Eddie's name.",
   "notes": "Twist: the victim is Eddie Moss, not Rex. First crack: Nick's most useful answer about A (Rex was at his tables until 1). Coroner's report at (54) points to Eddie's flat (38), which points to the Chateau Marmont (26). The weapon is buried behind Ruby: it can only be found at Sunset Pier (15) after Ruby is found. Clue for sharp detectives: no shell casings at the scene means a revolver, which rules out Nick's Colt.",
   "solution": {
    "suspect": "card_E",
@@ -571,7 +571,7 @@
      {
       "id": "rfo031",
       "kind": "lie",
-      "text": "\"Danza threatened to hurt Rex if he didn't pay by Friday. I would call that a motive.\"",
+      "text": "\"Danza threatened to hurt Rex if he didn't pay by Thursday. I would call that a motive.\"",
       "look": ""
      }
     ],
@@ -798,7 +798,7 @@
      {
       "id": "rfo062",
       "kind": "useful",
-      "text": "\"Thirty thousand, and I want it. Hask has Calloway's marker in his pocket. Ask him why.\"",
+      "text": "\"Thirty thousand, and I want it. Hask took a copy of Calloway's marker and said the studio would think it over. I'm still waiting.\"",
       "look": ""
      }
     ],
@@ -990,7 +990,7 @@
      {
       "id": "rfo088",
       "kind": "useful",
-      "text": "\"Walter hid me here and told me to stay dead until the picture wraps. It sounded like good advice.\"",
+      "text": "\"Walter hid me here and told me to stay dead until the picture makes its money back. It sounded like good advice.\"",
       "look": ""
      }
     ],
@@ -1004,7 +1004,7 @@
      {
       "id": "rfo090",
       "kind": "lie",
-      "text": "\"Nick swore he'd kill me if I didn't pay by Friday. Yesterday was Thursday.\"",
+      "text": "\"Nick swore he'd kill me if I didn't pay by Thursday. The premiere was Thursday.\"",
       "look": ""
      }
     ],
@@ -1124,7 +1124,7 @@
     "loc": "",
     "suspect": "card_C",
     "title": "",
-    "text": "Hask lets you pat him down with practised patience. Inside his jacket: a casino marker and a key on a Chateau Marmont (26) fob. He takes the key back. \"Studio property.\"",
+    "text": "Hask lets you pat him down with practised patience. Inside his jacket: a copy of Rex's casino marker and a key on a Chateau Marmont (26) fob. He takes the key back. \"Studio property.\"",
     "action": "take",
     "target": "card_K",
     "place": "",
@@ -1200,7 +1200,7 @@
     "loc": 29,
     "suspect": "",
     "title": "",
-    "text": "The convertible has been towed, but the gravel at the lookout still tells a story: Rex's tyre tracks, and a second, narrower set that turned around in a hurry. No shell casings anywhere. Whoever fired used a revolver.",
+    "text": "The convertible has been towed, but the gravel at the lookout still tells a story: Rex's tire tracks, and a second, narrower set that turned around in a hurry. No shell casings anywhere. Whoever fired used a revolver.",
     "action": "none",
     "target": "",
     "place": "",
@@ -1219,7 +1219,7 @@
     "loc": 54,
     "suspect": "",
     "title": "",
-    "text": "The coroner chews a cold cigar. \"Face is gone. But those are a stuntman's hands, all calluses. And this was sewn into his collar.\" A laundry tag: E. MOSS, HOOVER & TEMPLE (38).",
+    "text": "The coroner chews a cold cigar. \"Face is gone. But those are a stuntman's hands, all calluses. The tux is Calloway's. The shirt isn't. This was sewn in the collar.\" A laundry tag: E. MOSS, HOOVER & TEMPLE (38).",
     "action": "mystery",
     "target": "mys_coroner",
     "place": "",
@@ -1257,7 +1257,7 @@
     "loc": 11,
     "suspect": "",
     "title": "",
-    "text": "The prop master is still angry. A .38 revolver went missing from the armoury cage three days ago, and someone tore the page out of the sign-out book. \"Mr. Hask told me to forget it,\" he says.",
+    "text": "The prop master is still angry. A .38 revolver went missing from the armoury cage three days ago, and someone tore the page out of the sign-out book. \"Mr. Hask came down this morning and told me to forget it,\" he says.",
     "action": "none",
     "target": "",
     "place": "",
@@ -1333,7 +1333,7 @@
     "loc": 38,
     "suspect": "",
     "title": "",
-    "text": "A small apartment over a laundry. Lila Moss hasn't seen her husband Eddie since he left last night \"on a job for the studio\" in a borrowed tuxedo. \"He said Mr. Calloway was hiding at the Chateau Marmont (26),\" she says. \"He thought it was funny.\"",
+    "text": "A small apartment over a laundry. Lila Moss hasn't seen her husband Eddie since he left last night \"on a job for the studio\" in a borrowed tuxedo. \"The studio keeps a bungalow at the Chateau Marmont (26) in Eddie's name, for when Mr. Calloway needs to disappear,\" she says. \"Eddie thought it was funny.\"",
     "action": "take",
     "target": "card_L",
     "place": "",
@@ -1390,7 +1390,7 @@
     "loc": "",
     "suspect": "",
     "title": "",
-    "text": "Nobody here has seen Rex Calloway since the trades ran his picture. A bellhop sells you a rumour about a starlet and a bandleader. It isn't worth much, but it's worth something.",
+    "text": "Nobody here can help you with Rex Calloway. A bellhop takes you for a gossip columnist and slips you a few bucks to keep a certain bandleader's name out of the papers.",
     "action": "custom",
     "target": "",
     "place": "",
@@ -1427,7 +1427,7 @@
    {
     "id": "mys_eddie",
     "title": "The victim: Eddie Moss",
-    "text": "The dead man in Rex Calloway's car is **Eddie Moss**, Rex's stunt double.\n\nPlace this card over Case card A. From now on, questions about Case card A are about the death of Eddie Moss.",
+    "text": "The dead man in Rex Calloway's car is **Eddie Moss**, Rex's stunt double.\n\nPlace this card over Case card A. You may still ask about Case card A. Most suspects will go on talking about Rex's death. Now you know better.",
     "replaces": "card_A",
     "image": {
      "src": "",
@@ -1482,7 +1482,7 @@
    "special": "Detectives cannot use their Solve token until Mystery card 1 has been revealed.",
    "fontSize": 0
   },
-  "epilogue": "Margo Calloway looked guilty from the start. A hundred-thousand-dollar policy, no tears and an identification made in under a minute. She knew at the morgue that the hands on that slab were Eddie Moss's, the only man in her life who had ever been kind to her. She said Rex's name anyway, because a dead Rex paid. That was a lie, not a murder.\n\nNick Danza had thirty thousand reasons and a .45 under his arm. But Nick's own dealers watched Rex Calloway lose at the Black Diamond until one in the morning, an hour after \"Rex\" was shot at the sign. Nick couldn't have killed a man who was sitting at his table.\n\nWhich brings us to Rex himself, alive in Bungalow 3 with a suitcase full of cash and a ticket to Mexico in a dead man's name. Walter Hask hid him and buried the report of a missing studio gun, because a dead star sells tickets and a scandal doesn't. Rex is a coward and Hask is a fixer. Neither pulled the trigger.\n\nThe trigger was pulled by someone who thought she was killing Rex Calloway. Ruby Vale signed a .38 out of the Fox armoury for a screen test and tore the page from the book. She left a postcard on the seat of Rex's convertible: the sign, midnight, come alone.\n\nBut Rex wasn't driving his car that night. Eddie Moss was, in Rex's tux, after standing in for him at the premiere. Eddie found the note and drove up to smooth things over, the way he always did. In the dark he didn't say a word; he never could do Rex's voice.\n\nRuby fired twice. She drove to Sunset Pier, threw the gun off the end and went home to learn her lines. She killed the one man on the lot who used to bring her coffee.\n\nRuby Vale shot Eddie Moss with a studio Smith & Wesson .38, out of jealousy and revenge against the man she thought he was.",
+  "epilogue": "Margo Calloway looked guilty from the start. A hundred-thousand-dollar policy, no tears and an identification made in under a minute. She knew at the morgue that the hands on that slab were Eddie Moss's, the only man in her life who had ever been kind to her. She said Rex's name anyway, because a dead Rex paid. But she had sat beside Eddie all evening at Grauman's. If Margo had wanted to shoot her husband, she knew exactly who wasn't him. That was a lie, not a murder.\n\nNick Danza had thirty thousand reasons and a .45 under his arm. But Nick's own dealers watched Rex Calloway lose at the Black Diamond until one in the morning, an hour after \"Rex\" was shot at the sign. Nick had no reason to send a gunman to the sign after a man who was sitting at his table. And his .45 would have left casings in the gravel. There were none.\n\nWhich brings us to Rex himself, alive in Bungalow 3 with a suitcase full of cash and a ticket to Mexico in a dead man's name. The dealers who clear Nick clear Rex too: at midnight he was losing at cards. Walter Hask hid him and buried the report of a missing studio gun, because a dead star sells tickets and a scandal doesn't. But Hask had sent Eddie out in that tux himself. He would never have taken him for Rex. Rex is a coward and Hask is a fixer. Neither pulled the trigger.\n\nThe trigger was pulled by someone who thought she was killing Rex Calloway. Ruby Vale signed a .38 out of the Fox armoury for a screen test and tore the page from the book. She left a postcard on the seat of Rex's convertible: the sign, midnight, come alone.\n\nBut Rex wasn't driving his car that night. Eddie Moss was, in Rex's tux, after standing in for him at the premiere. Eddie found the note, put it in the glovebox and drove up to smooth things over, the way he always did. She never let him get a word out. If she had, she would have known the voice was wrong.\n\nRuby fired twice. She drove to Sunset Pier, threw the gun off the end and went home to learn her lines. She killed the one man on the lot who used to bring her coffee.\n\nRuby Vale shot Eddie Moss with a studio Smith & Wesson .38, out of jealousy and revenge against the man she thought he was.",
   "settings": {
    "newCardPerSuspect": true,
    "portraits": true
