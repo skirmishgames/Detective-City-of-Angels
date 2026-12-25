@@ -12,11 +12,12 @@
    "blurb": "Hollywood, 1946. Movie star Rex Calloway is found shot in his convertible below the Hollywoodland Sign, his famous face gone. His wife identified him in under a minute. The studio wants it called an accident.",
    "data": "cases/originals/fade-out.json",
    "cover": "cases/originals/fade-out.jpg",
-   "version": "1.2",
+   "version": "1.3",
    "changes": [
     "1.1: Briefing rewritten in the Captain's voice, with leads to the morgue, Grauman's (25) and the money. Grauman's added to the locations of interest.",
-    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). The briefing's special rule no longer gives away that Rex is alive; Solve tokens are now locked until Mystery card 1 is revealed. Locations of interest sorted by number.",
-    "Added a voiced recording of the briefing (Play page and Case files)."
+    "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). Solve tokens are now locked until Mystery card 1 is revealed. Locations of interest sorted by number.",
+    "Added a voiced recording of the briefing (Play page and Case files).",
+    "1.3: story check. Fixed several clues and answers that contradicted each other, and the epilogue now clears each innocent suspect with facts the detectives could find. The briefing and its recording are unchanged."
    ],
    "playtests": [],
    "testNotes": [
@@ -58,14 +59,15 @@
    "modes": [
     "Classic"
    ],
-   "blurb": "A trumpet player is found dead in his hotel room next to an empty bottle of sleeping pills. The coroner says sleeping pills don't do that. A short case that shows every part of the system.",
+   "blurb": "A trumpet player is found dead in his hotel room next to an empty bottle of sleeping pills. The coroner says sleeping pills don't do that. A short first case for new detectives.",
    "data": "cases/originals/the-last-encore.json",
    "cover": "cases/originals/the-last-encore.jpg",
-   "version": "1.2",
+   "version": "1.3",
    "changes": [
     "1.1: Briefing rewritten in the Captain's voice, with the coroner's findings and leads to Lenny's room and the club.",
     "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). Shorter game as an introductory case (Classic mode runs two Days fewer). Locations of interest sorted by number.",
-    "Added a voiced recording of the briefing (Play page and Case files)."
+    "Added a voiced recording of the briefing (Play page and Case files).",
+    "1.3: story check. Added a clue that supports the epilogue, and reworded one lie and the All Other Locations card. The briefing and its recording are unchanged."
    ],
    "playtests": [],
    "testNotes": [

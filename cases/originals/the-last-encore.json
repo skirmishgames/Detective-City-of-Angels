@@ -240,7 +240,7 @@
      {
       "id": "r8xl3lgpfzl",
       "kind": "useful",
-      "text": "\"Pike? Lenny's doctor. Came to the club with a black bag full of something for everybody.\"",
+      "text": "\"Pike? Lenny's doctor. He was coming up the stairs at the Frostonya when I left that night, black bag and all.\"",
       "look": ""
      }
     ],
@@ -276,7 +276,7 @@
      {
       "id": "r4jcwljqfzl",
       "kind": "lie",
-      "text": "\"That's not mine. Half the girls at Maxie's use it to sleep. Ask Sal where he gets it.\"",
+      "text": "\"Sal gave me that. Said it helps a girl sleep. Ask him where he gets it, and who else he's given it to.\"",
       "look": ""
      }
     ],
@@ -601,7 +601,7 @@
     "loc": "",
     "suspect": "",
     "title": "",
-    "text": "Nobody here knew Lenny Vance or wants to. A cab driver swears he once drove a trumpet player to the Frostonya and charges you for the story.",
+    "text": "Nobody here knew Lenny Vance or wants to. A cab driver who nearly ran you down presses a bill into your hand to forget all about it.",
     "action": "custom",
     "target": "",
     "place": "",
@@ -658,7 +658,7 @@
    "special": "This is a short introductory case. In Classic mode, place the Day marker on Day 5 with 4 detectives, Day 6 with 3 and Day 7 with 2.",
    "fontSize": 0
   },
-  "epilogue": "Vera Lane had reasons. Lenny swore he would ruin her record deal, and the chloroform in her purse looked bad. But chloroform puts people to sleep; it doesn't lock their jaws.\n\nSal Moretti had reasons too. Two thousand of them. But dead men don't pay their debts, and Sal knew it.\n\nThe man with the most to lose was the one who walked in carrying a black bag. Lenny had found out that Dr. Harold Pike wrote prescriptions for Moretti's men, and he wanted $200 a week to keep quiet.\n\nThat night Pike brought Lenny a fresh bottle of sleeping pills and poured him a gin laced with strychnine. He left the empty pill bottle on the nightstand and took the tin back to his office in the Bradbury Building.\n\nDr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.",
+  "epilogue": "Vera Lane had reasons. Lenny swore he would ruin her record deal, and the chloroform in her purse looked bad. But chloroform puts people to sleep; it doesn't lock their jaws.\n\nSal Moretti had reasons too. Two thousand of them. But dead men don't pay their debts, and Sal knew it.\n\nThe man with the most to lose was the one who walked in carrying a black bag. Lenny had found out that Dr. Harold Pike wrote prescriptions for Moretti's men, and he wanted $200 a week to keep quiet.\n\nThat night Pike brought Lenny a fresh bottle of sleeping pills and poured him a gin laced with strychnine. Vera passed him on the stairs. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.\n\nDr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.",
   "settings": {
    "newCardPerSuspect": true,
    "portraits": true
