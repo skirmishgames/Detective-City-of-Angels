@@ -1,22 +1,22 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612311602';
-import { KIT_ART } from './data/kit.js?v=202612311602';
-import { STEP_ICONS } from './icons.js?v=202612311602';
-import { GUIDE } from './guide.js?v=202612311602';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612311612';
+import { KIT_ART } from './data/kit.js?v=202612311612';
+import { STEP_ICONS } from './icons.js?v=202612311612';
+import { GUIDE } from './guide.js?v=202612311612';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612311602';
-import * as store from './store.js?v=202612311602';
+} from './model.js?v=202612311612';
+import * as store from './store.js?v=202612311612';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612311602';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612311602';
-import { buildPDF, PARTS, legalFor } from './print.js?v=202612311602';
-import { demoCase } from './data/demo.js?v=202612311602';
-import { playView } from './play.js?v=202612311602';
+} from './render.js?v=202612311612';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612311612';
+import { buildPDF, PARTS, legalFor } from './print.js?v=202612311612';
+import { demoCase } from './data/demo.js?v=202612311612';
+import { playView } from './play.js?v=202612311612';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -599,6 +599,7 @@ function briefingStep() {
     </div>
     ${fArea('Solving the case', 'briefing.solving', { rows: 2 })}
     ${fArea('Special rules', 'briefing.special', { rows: 5 })}
+    ${fSelect('Sleuth mode starts on', 'briefing.sleuthDay', Array.from({ length: 10 }, (_, i) => [String(12 - i), `Day ${12 - i}${i ? '' : ' (standard)'}`]))}
     ${fSelect('Briefing text size', 'briefing.fontSize', [['0', 'Automatic'], ['32', 'Large'], ['28', 'Medium'], ['24', 'Small'], ['21', 'Very small']])}
     </div>
     <div class="panel"><h2>Locations of interest</h2><p class="hint">Every important place named in the briefing, gathered in one list.</p>

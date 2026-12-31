@@ -2,12 +2,12 @@
 import {
   LETTERS, CARD_TYPES, suspects, cardName, letterOf, cellResponses, orderedCell, searchTitle, searchInstruction,
   lookLine, locName, migrate, sleuthResponse,
-} from './model.js?v=202612311602';
+} from './model.js?v=202612311612';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
-} from './render.js?v=202612311602';
-import * as store from './store.js?v=202612311602';
-import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612311602';
+} from './render.js?v=202612311612';
+import * as store from './store.js?v=202612311612';
+import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612311612';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = (s, el = document) => el.querySelector(s);
@@ -193,7 +193,7 @@ function drawSetup() {
           <button class="modebtn" data-pact="start" data-mode="sleuth"><strong>Sleuth mode, no Chisel</strong><span>The device answers for the suspects. Solo or cooperative, passing the device around. Spoiler-free until the end.</span></button>
         </div>
         <details class="focus"><summary><strong>Sleuth mode setup</strong></summary><ul>
-          <li>Day marker on Day 12, Final Guess marker on the Final Guess space.</li>
+          <li>Day marker on Day ${Number(b.sleuthDay) || 12}, Final Guess marker on the Final Guess space.</li>
           <li>Detective board with the Sleuth side up: 4 action cubes, leverage markers, and 3 Stress markers grey side up.</li>
           <li>You won't need Scratch, Bribe-a-Snitch or Solve tokens, Knowledge markers or Evidence Removed cards.</li>
           <li>Only four actions: Move, Question, Search Location and Search Suspect.</li>

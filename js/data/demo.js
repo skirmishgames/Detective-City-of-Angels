@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612311602';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612311612';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -26,7 +26,8 @@ export function demoCase() {
     '- Lenny got his pills from Dr. Harold Pike, who also writes prescriptions for Moretti\'s people. Lenny found out and blackmailed Pike.',
     '- Vera Lane is leaving the band for a record deal. Lenny threatened to tell the label about her past. She keeps chloroform for her "migraines" and to calm the club girls; it is a red herring.',
     '- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.',
-    '- Pike visited Lenny that night "to bring more pills", laced his gin with strychnine, and left the sleeping pills behind to make it look like suicide.',
+    '- Vera leaves the Frostonya by taxi at 11:40 p.m. and passes Pike on the stairs. Pike has come "to bring more pills". After midnight he laces Lenny\'s gin with strychnine, tips the pills into his bag and leaves the empty bottle to make it look like suicide.',
+    '- Moretti plays cards at the Stag & Bull (22) from ten till two.',
     '- Pike took the poison tin back to his office in the Bradbury Building (48).',
     '- Lenny kept his record of Pike\'s payments in his horn case at Slapsy Maxie\'s (9).',
   ].join('\n');
@@ -40,13 +41,17 @@ export function demoCase() {
     { text: 'How will players learn about the blackmail?', by: 'Note at (32) points to the horn case, search (9)', done: true },
     { text: 'How will players learn about the Bradbury Building office (48)?', by: 'Moretti on Pike, search of Pike', done: true },
   ];
+  c.questions.push(
+    { text: 'How will players learn why Pike was being blackmailed?', by: 'Search of Pike, search of Moretti, Moretti on Pike', done: true },
+    { text: 'How will players clear Vera and Moretti?', by: 'Search of Vera (taxi receipt), search (22), coroner\'s report (54)', done: true },
+  );
   c.places = [
     { loc: 32, what: 'Crime scene, Lenny\'s room', kind: 'crime' },
     { loc: 26, what: 'Vera Lane', kind: 'suspect' },
     { loc: 9, what: 'Sal Moretti', kind: 'suspect' },
-    { loc: 54, what: 'Dr. Pike', kind: 'suspect' },
+    { loc: 54, what: 'Dr. Pike, coroner\'s report', kind: 'suspect' },
     { loc: 48, what: 'Pike\'s office, rat poison', kind: 'evidence' },
-    { loc: 22, what: 'Red herring', kind: 'herring' },
+    { loc: 22, what: 'Moretti\'s alibi', kind: 'lead' },
   ];
 
   const R = (s, k, kind, text, look = '') => {
@@ -59,6 +64,7 @@ export function demoCase() {
   R(B, A, 'lie', '"He was sick. His doctor kept him on pills just to sleep. Some quack up at L.A. General (54)." She dabs her eyes.');
   R(B, A, 'lie', '"Ask Sal Moretti what he said to Lenny the night before. In front of the whole band."');
   R(B, B, 'useful', '"I signed with a record label last week. Lenny didn\'t take it well. That\'s not a crime."');
+  R(B, B, 'lie', '"Lenny and I were through months ago. No hard feelings. He wished me luck with the record."');
   R(B, C, 'useful', '"Pike? Lenny\'s doctor. He was coming up the stairs at the Frostonya when I left that night, black bag and all."');
   R(B, D, 'useful', '"Sal is all bark. He wanted his money, and a dead man doesn\'t pay."');
   R(B, D, 'lie', '"Sal told Lenny he\'d end up face down in the Stag & Bull (22) if he didn\'t pay up."');
@@ -82,7 +88,7 @@ export function demoCase() {
   R(D, A, 'lie', '"Musicians. They all end up the same way. Pills, gin, a cheap room."');
   R(D, B, 'useful', '"Vera\'s leaving for some record label. Lenny swore he\'d sink her first."');
   R(D, C, 'useful', '"Pike? He writes prescriptions for my boys, no questions asked. Office up in the Bradbury Building (48)."');
-  R(D, C, 'lie', '"Never heard of him."');
+  R(D, C, 'lie', '"Vera\'s doctor? She\'s the one who brought him around. Ask her what those two are cooking up."');
   R(D, D, 'useful', '"I said things to Lenny I shouldn\'t have. Doesn\'t mean I did anything."');
   R(D, E, 'useful', '"We got rats at the club. We got traps for that. Never seen this tin."');
   R(D, F, 'useful', '"That\'s Vera\'s. She keeps it in her purse. Says it\'s for headaches."');
@@ -96,16 +102,16 @@ export function demoCase() {
     c.search.push(s);
     return s;
   };
-  S('suspect', B.id, 'She lets you look through her purse with a bored sigh. Lipstick, a contract from a record label and a little brown bottle in a silk handkerchief.', 'take', F.id, { archive: true });
-  S('suspect', C.id, 'His black bag holds the usual: stethoscope, sleeping pills, a prescription pad and a key ring with a tag for an office in the Bradbury Building (48). He takes the keys back.');
-  S('suspect', D.id, 'Moretti spreads his arms. "Go ahead." A roll of bills, a pistol permit and a betting slip. Nothing you can use.');
+  S('suspect', B.id, 'She lets you look through her purse with a bored sigh. Lipstick, a contract from a record label, a taxi receipt from the Frostonya for 11:40 p.m. and a little brown bottle in a silk handkerchief.', 'take', F.id, { archive: true });
+  S('suspect', C.id, 'His black bag holds a stethoscope, a handful of loose sleeping pills, a key ring tagged for an office in the Bradbury Building (48) and a prescription pad, every sheet already signed and made out to one of Moretti\'s men. He takes the keys back.');
+  S('suspect', D.id, 'Moretti spreads his arms. "Go ahead." A roll of bills, a pistol permit and a bottle of pills prescribed by Dr. H. Pike to a Mrs. Ethel Dunn. "My aunt," he says. He doesn\'t have an aunt.');
   S('location', 32, 'Lenny\'s room smells of gin. An empty pill bottle on the nightstand is labelled "Dr. H. Pike, L.A. General (54)". Under the mattress, five crisp twenties and a note in Lenny\'s hand: "The book stays in the horn case."');
-  S('location', 26, 'Vera\'s suite is all packed boxes and train timetables. Somebody is leaving town in a hurry.');
+  S('location', 26, 'Vera\'s suite is all packed boxes and train timetables. In the wastebasket is a crumpled note in Lenny\'s hand: "Sign with that label and I tell them about Kansas City."');
   S('location', 9, 'The band is rehearsing without a trumpet. Lenny\'s horn case is still under the piano at Slapsy Maxie\'s. In the lining is a little black book: "H.P., $200, every Friday." The bartender whistles. "So that\'s why his doctor always looked sick."', 'take', G.id, { archive: true });
-  S('location', 54, 'The nurse at the front desk points you down the corridor to a man in a pressed suit, checking his watch.', 'place', C.id, { place: 54, archive: true });
+  S('location', 54, 'The coroner\'s report is fresh off the typewriter. Down the hall, a man in a pressed suit is asking the nurse what it says.', 'custom', '', { instruction: 'FLIP CASE CARD C AND PLACE DR. HAROLD PIKE AT (54). REVEAL MYSTERY CARD 1. ASK PIKE 1 FREE QUESTION.', archive: true });
   S('location', 48, 'Pike\'s office is neat as a pin. In the bottom drawer, behind the medical journals, is a dented tin of rat poison.', 'take', E.id, { archive: true });
   S('other', '', 'Nobody here knew Lenny Vance or wants to. A cab driver who nearly ran you down presses a bill into your hand to forget all about it.', 'custom', '', { instruction: 'RECEIVE 1 SCRATCH' });
-  S('location', 22, 'The Stag & Bull is empty at this hour. The barman has never heard of Lenny Vance and would like you to leave.');
+  S('location', 22, 'The barman at the Stag & Bull never heard of Lenny Vance, but he knows Sal Moretti. "Played cards in the back from ten till two that night. Lost, too. Ask any of the five fellas who took his money."');
 
   c.briefing.body = [
     "Pull up a chair and keep your voice down. I've got a head like a cracked bell.",
@@ -121,12 +127,14 @@ export function demoCase() {
     { loc: 26, name: '', label: 'Vera Lane' },
     { loc: 32, name: 'Frostonya Apartment Hotel', label: 'Crime scene' },
   ];
-  c.briefing.special = 'This is a short introductory case. In Classic mode, place the Day marker on Day 5 with 4 detectives, Day 6 with 3 and Day 7 with 2.';
+  c.briefing.special = 'This is a short introductory case. Place the Day marker on Day 5 with 4 detectives, Day 6 with 3 and Day 7 with 2. In Sleuth or Head-to-Head mode, place it on Day 8.';
+  c.briefing.sleuthDay = 8;
+  c.mystery.push({ id: uid('mys'), title: 'Coroner\'s report', text: 'Strychnine, in the gin. No trace of sleeping pills in the body. The dose was taken **after midnight**.\n\nDetectives may look at this card as if it were a Case card.', replaces: '', image: { src: '', zoom: 1, x: 0, y: 0 } });
   c.epilogue = [
-    'Vera Lane had reasons. Lenny swore he would ruin her record deal, and the chloroform in her purse looked bad. But chloroform puts people to sleep; it doesn\'t lock their jaws.',
-    'Sal Moretti had reasons too. Two thousand of them. But dead men don\'t pay their debts, and Sal knew it.',
-    'The man with the most to lose was the one who walked in carrying a black bag. Lenny had found out that Dr. Harold Pike wrote prescriptions for Moretti\'s men, and he wanted $200 a week to keep quiet.',
-    'That night Pike brought Lenny a fresh bottle of sleeping pills and poured him a gin laced with strychnine. Vera passed him on the stairs. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.',
+    'Vera Lane had reasons. She had loved Lenny once, and he swore he would ruin her record deal. The chloroform in her purse looked bad, too. But chloroform puts people to sleep; it doesn\'t lock their jaws. And her taxi left the Frostonya at 11:40, before anyone poured that last gin.',
+    'Sal Moretti had reasons too. Two thousand of them. But dead men don\'t pay their debts, and Sal knew it. When Lenny died, he was losing at cards in the back of the Stag & Bull.',
+    'The man with the most to lose was the one who walked in carrying a black bag. Dr. Harold Pike signed phony prescriptions for Moretti\'s men. If that came out, he would lose his licence, his good name and his freedom. Lenny found out, and he wanted $200 a week to keep quiet.',
+    'That night Pike brought Lenny a fresh bottle of sleeping pills. Vera passed him on the stairs. After midnight he poured Lenny a gin laced with strychnine. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.',
     'Dr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.',
   ].join('\n\n');
   void uid; void A;

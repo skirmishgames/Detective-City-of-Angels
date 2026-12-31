@@ -1,5 +1,5 @@
 // Case data model, letters, response codes and text helpers.
-import { LOCATIONS } from './data/locations.js?v=202612311602';
+import { LOCATIONS } from './data/locations.js?v=202612311612';
 
 export const LETTERS = 'ABCDEFGHIJKL'.split('');
 export const MAX_CASE_CARDS = 12;
@@ -41,6 +41,7 @@ export function newCase(title = 'Untitled case') {
       solving: 'You must identify the guilty SUSPECT, the murder WEAPON, and the suspect\'s MOTIVE.',
       locations: [],
       special: '',
+      sleuthDay: 12,
       fontSize: 0,
     },
     epilogue: '',

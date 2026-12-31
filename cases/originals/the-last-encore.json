@@ -11,7 +11,7 @@
   "caseId": "CB-01",
   "author": "Ivan & Claude",
   "difficulty": "Gumshoe",
-  "outline": "- Lenny Vance, trumpet player, is found dead in his room at the Frostonya Apartment Hotel (32). It looks like he swallowed a bottle of sleeping pills.\n- Lenny got his pills from Dr. Harold Pike, who also writes prescriptions for Moretti's people. Lenny found out and blackmailed Pike.\n- Vera Lane is leaving the band for a record deal. Lenny threatened to tell the label about her past. She keeps chloroform for her \"migraines\" and to calm the club girls; it is a red herring.\n- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.\n- Pike visited Lenny that night \"to bring more pills\", laced his gin with strychnine, and left the sleeping pills behind to make it look like suicide.\n- Pike took the poison tin back to his office in the Bradbury Building (48).\n- Lenny kept his record of Pike's payments in his horn case at Slapsy Maxie's (9).",
+  "outline": "- Lenny Vance, trumpet player, is found dead in his room at the Frostonya Apartment Hotel (32). It looks like he swallowed a bottle of sleeping pills.\n- Lenny got his pills from Dr. Harold Pike, who also writes prescriptions for Moretti's people. Lenny found out and blackmailed Pike.\n- Vera Lane is leaving the band for a record deal. Lenny threatened to tell the label about her past. She keeps chloroform for her \"migraines\" and to calm the club girls; it is a red herring.\n- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.\n- Vera leaves the Frostonya by taxi at 11:40 p.m. and passes Pike on the stairs. Pike has come \"to bring more pills\". After midnight he laces Lenny's gin with strychnine, tips the pills into his bag and leaves the empty bottle to make it look like suicide.\n- Moretti plays cards at the Stag & Bull (22) from ten till two.\n- Pike took the poison tin back to his office in the Bradbury Building (48).\n- Lenny kept his record of Pike's payments in his horn case at Slapsy Maxie's (9).",
   "notes": "",
   "solution": {
    "suspect": "cardz5i9w1ffzl",
@@ -56,6 +56,16 @@
     "text": "How will players learn about the blackmail?",
     "by": "Note at (32) points to the horn case, search (9)",
     "done": true
+   },
+   {
+    "text": "How will players learn why Pike was being blackmailed?",
+    "by": "Search of Pike, search of Moretti, Moretti on Pike",
+    "done": true
+   },
+   {
+    "text": "How will players clear Vera and Moretti?",
+    "by": "Search of Vera (taxi receipt), search (22), coroner's report (54)",
+    "done": true
    }
   ],
   "places": [
@@ -76,7 +86,7 @@
    },
    {
     "loc": 54,
-    "what": "Dr. Pike",
+    "what": "Dr. Pike, coroner's report",
     "kind": "suspect"
    },
    {
@@ -86,8 +96,8 @@
    },
    {
     "loc": 22,
-    "what": "Red herring",
-    "kind": "herring"
+    "what": "Moretti's alibi",
+    "kind": "lead"
    }
   ],
   "cards": [
@@ -239,6 +249,12 @@
       "kind": "useful",
       "text": "\"I signed with a record label last week. Lenny didn't take it well. That's not a crime.\"",
       "look": ""
+     },
+     {
+      "look": "",
+      "id": "rle_bb2",
+      "kind": "lie",
+      "text": "\"Lenny and I were through months ago. No hard feelings. He wished me luck with the record.\""
      }
     ],
     "cardz5i9w1ffzl": [
@@ -403,7 +419,7 @@
      {
       "id": "rnrby1ntfzl",
       "kind": "lie",
-      "text": "\"Never heard of him.\"",
+      "text": "\"Vera's doctor? She's the one who brought him around. Ask her what those two are cooking up.\"",
       "look": ""
      }
     ],
@@ -454,7 +470,7 @@
     "loc": "",
     "suspect": "cardosv60lsfzl",
     "title": "",
-    "text": "She lets you look through her purse with a bored sigh. Lipstick, a contract from a record label and a little brown bottle in a silk handkerchief.",
+    "text": "She lets you look through her purse with a bored sigh. Lipstick, a contract from a record label, a taxi receipt from the Frostonya for 11:40 p.m. and a little brown bottle in a silk handkerchief.",
     "action": "take",
     "target": "cardw0dr1s1fzl",
     "place": "",
@@ -473,7 +489,7 @@
     "loc": "",
     "suspect": "cardz5i9w1ffzl",
     "title": "",
-    "text": "His black bag holds the usual: stethoscope, sleeping pills, a prescription pad and a key ring with a tag for an office in the Bradbury Building (48). He takes the keys back.",
+    "text": "His black bag holds a stethoscope, a handful of loose sleeping pills, a key ring tagged for an office in the Bradbury Building (48) and a prescription pad, every sheet already signed and made out to one of Moretti's men. He takes the keys back.",
     "action": "none",
     "target": "",
     "place": "",
@@ -492,7 +508,7 @@
     "loc": "",
     "suspect": "cardqastctkfzl",
     "title": "",
-    "text": "Moretti spreads his arms. \"Go ahead.\" A roll of bills, a pistol permit and a betting slip. Nothing you can use.",
+    "text": "Moretti spreads his arms. \"Go ahead.\" A roll of bills, a pistol permit and a bottle of pills prescribed by Dr. H. Pike to a Mrs. Ethel Dunn. \"My aunt,\" he says. He doesn't have an aunt.",
     "action": "none",
     "target": "",
     "place": "",
@@ -530,7 +546,7 @@
     "loc": 26,
     "suspect": "",
     "title": "",
-    "text": "Vera's suite is all packed boxes and train timetables. Somebody is leaving town in a hurry.",
+    "text": "Vera's suite is all packed boxes and train timetables. In the wastebasket is a crumpled note in Lenny's hand: \"Sign with that label and I tell them about Kansas City.\"",
     "action": "none",
     "target": "",
     "place": "",
@@ -568,11 +584,10 @@
     "loc": 54,
     "suspect": "",
     "title": "",
-    "text": "The nurse at the front desk points you down the corridor to a man in a pressed suit, checking his watch.",
-    "action": "place",
-    "target": "cardz5i9w1ffzl",
-    "place": 54,
-    "instruction": "",
+    "text": "The coroner's report is fresh off the typewriter. Down the hall, a man in a pressed suit is asking the nurse what it says.",
+    "action": "custom",
+    "target": "",
+    "instruction": "FLIP CASE CARD C AND PLACE DR. HAROLD PIKE AT (54). REVEAL MYSTERY CARD 1. ASK PIKE 1 FREE QUESTION.",
     "archive": true,
     "image": {
      "src": "",
@@ -625,7 +640,7 @@
     "loc": 22,
     "suspect": "",
     "title": "",
-    "text": "The Stag & Bull is empty at this hour. The barman has never heard of Lenny Vance and would like you to leave.",
+    "text": "The barman at the Stag & Bull never heard of Lenny Vance, but he knows Sal Moretti. \"Played cards in the back from ten till two that night. Lost, too. Ask any of the five fellas who took his money.\"",
     "action": "none",
     "target": "",
     "place": "",
@@ -639,7 +654,20 @@
     }
    }
   ],
-  "mystery": [],
+  "mystery": [
+   {
+    "id": "mys_le_coroner",
+    "title": "Coroner's report",
+    "text": "Strychnine, in the gin. No trace of sleeping pills in the body. The dose was taken **after midnight**.\n\nDetectives may look at this card as if it were a Case card.",
+    "replaces": "",
+    "image": {
+     "src": "",
+     "zoom": 1,
+     "x": 0,
+     "y": 0
+    }
+   }
+  ],
   "briefing": {
    "body": "Pull up a chair and keep your voice down. I've got a head like a cracked bell.\nAt six this morning a maid at the Frostonya Apartment Hotel (32) found a trumpet player named Lenny \"Sugar\" Vance stone dead in his room (flip Case card A and place the crime scene marker at 32). Empty bottle of sleeping pills on the nightstand, empty glass of gin beside it. Looks like a man who played his last set and went to bed for good.\nExcept the coroner's boy says Lenny's jaw was clenched like a bear trap and his back was arched like a drawn bow. Sleeping pills don't do that. Something else did.\nLenny blew horn at Slapsy Maxie's (9) for Sal Moretti (flip Case card D and place Moretti's standee at 9). Sal runs the floor for people whose names you don't say out loud, and word is Lenny owed him money. Sal is not a patient man. Be polite. Then be less polite.\nHis singer, Vera Lane, is holed up at the Chateau Marmont (26) (flip Case card B and place Vera's standee at 26). She was the last of the band to see him alive, and the desk clerk says she's been asking for train timetables with her breakfast. Folks don't plan a trip the day their sweetheart dies. Unless they planned it before.\nToss Lenny's room while it's still warm. Ask around the club. If a snitch wants paying, a little scratch works wonders.\nIt's a short song, detectives. Don't make it a long one. Find out who gave Lenny Vance his last encore.",
    "solving": "You must identify the guilty SUSPECT, the murder WEAPON, and the suspect's MOTIVE.",
@@ -660,10 +688,11 @@
      "label": "Crime scene"
     }
    ],
-   "special": "This is a short introductory case. In Classic mode, place the Day marker on Day 5 with 4 detectives, Day 6 with 3 and Day 7 with 2.",
-   "fontSize": 0
+   "special": "This is a short introductory case. Place the Day marker on Day 5 with 4 detectives, Day 6 with 3 and Day 7 with 2. In Sleuth or Head-to-Head mode, place it on Day 8.",
+   "fontSize": 0,
+   "sleuthDay": 8
   },
-  "epilogue": "Vera Lane had reasons. Lenny swore he would ruin her record deal, and the chloroform in her purse looked bad. But chloroform puts people to sleep; it doesn't lock their jaws.\n\nSal Moretti had reasons too. Two thousand of them. But dead men don't pay their debts, and Sal knew it.\n\nThe man with the most to lose was the one who walked in carrying a black bag. Lenny had found out that Dr. Harold Pike wrote prescriptions for Moretti's men, and he wanted $200 a week to keep quiet.\n\nThat night Pike brought Lenny a fresh bottle of sleeping pills and poured him a gin laced with strychnine. Vera passed him on the stairs. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.\n\nDr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.",
+  "epilogue": "Vera Lane had reasons. She had loved Lenny once, and he swore he would ruin her record deal. The chloroform in her purse looked bad, too. But chloroform puts people to sleep; it doesn't lock their jaws. And her taxi left the Frostonya at 11:40, before anyone poured that last gin.\n\nSal Moretti had reasons too. Two thousand of them. But dead men don't pay their debts, and Sal knew it. When Lenny died, he was losing at cards in the back of the Stag & Bull.\n\nThe man with the most to lose was the one who walked in carrying a black bag. Dr. Harold Pike signed phony prescriptions for Moretti's men. If that came out, he would lose his licence, his good name and his freedom. Lenny found out, and he wanted $200 a week to keep quiet.\n\nThat night Pike brought Lenny a fresh bottle of sleeping pills. Vera passed him on the stairs. After midnight he poured Lenny a gin laced with strychnine. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.\n\nDr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.",
   "settings": {
    "newCardPerSuspect": true,
    "portraits": true
