@@ -1,8 +1,8 @@
 // Canvas renderers for every printed component. Sizes are print pixels.
-import { imageURL } from './store.js?v=202612311522';
+import { imageURL } from './store.js?v=202612311547';
 import {
   LETTERS, frameOf, cardByLetter, assignCodes, searchInstruction, searchTitle, lookLine, CARD_TYPES, locName,
-} from './model.js?v=202612311522';
+} from './model.js?v=202612311547';
 
 export const SIZES = {
   case: { w: 750, h: 1165, mmW: 57.15, mmH: 88.9 },      // 2.25 x 3.5 in
@@ -15,6 +15,8 @@ const K = SIZES.case.w / 1015; // kit artwork was measured at 1015 px wide
 const ASSET = 'assets/kit/';
 export const kitArt = key => `${ASSET}art/${key}.webp`;
 export const kitThumb = key => `${ASSET}thumbs/${key}.webp`;
+// Pictures that ship with a published case: "lib:<slug>/<name>.webp".
+export const libArt = path => /^[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path) ? `cases/originals/${path}` : null;
 
 const FONT = {
   type: '"Courier Prime", "Courier New", monospace',
@@ -52,6 +54,7 @@ export function loadImage(url) {
 export async function resolveSrc(src, c) {
   if (!src) return null;
   if (src.startsWith('kit:')) return kitArt(src.slice(4));
+  if (src.startsWith('lib:')) return libArt(src.slice(4));
   if (src.startsWith('img:')) return imageURL(src.slice(4));
   if (src.startsWith('card:') && c) {
     const card = c.cards.find(k => k.id === src.slice(5));
@@ -329,7 +332,9 @@ export async function renderSearchFront(c, s) {
       ctx.restore();
     } else {
       const cardImg = src.startsWith('card:') ? c.cards.find(k => k.id === src.slice(5))?.image : s.image;
-      cover(ctx, im, 0, 0, w, imgH, cardImg);
+      // The strip is wide and low, so a Search card can move the suspect's picture on its own.
+      const own = s.image?.x || s.image?.y ? { x: s.image.x, y: s.image.y } : {};
+      cover(ctx, im, 0, 0, w, imgH, { ...cardImg, ...own });
     }
   }
   ctx.fillStyle = '#16130f';

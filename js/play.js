@@ -2,12 +2,12 @@
 import {
   LETTERS, CARD_TYPES, suspects, cardName, letterOf, cellResponses, orderedCell, searchTitle, searchInstruction,
   lookLine, locName, migrate, sleuthResponse,
-} from './model.js?v=202612311522';
+} from './model.js?v=202612311547';
 import {
-  fontsReady, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
-} from './render.js?v=202612311522';
-import * as store from './store.js?v=202612311522';
-import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612311522';
+  fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
+} from './render.js?v=202612311547';
+import * as store from './store.js?v=202612311547';
+import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612311547';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = (s, el = document) => el.querySelector(s);
@@ -94,7 +94,7 @@ async function chooser(view) {
   let lib = [];
   try { lib = (await fetch('cases/index.json', { cache: 'no-cache' }).then(r => r.json())).cases.filter(x => x.data); } catch { /* offline */ }
   const mine = await store.listCases();
-  const row = (title, by, href, note, art) => `<li>${art ? `<div class="lineup" aria-hidden="true">${art.slice(0, 3).map(k => `<img src="assets/kit/thumbs/${k}.webp" alt="">`).join('')}</div>` : ''}<a class="btn small" href="${href}">Play</a> <strong>${esc(title)}</strong> <span class="muted small">${esc(by)}${note ? ' · ' + esc(note) : ''}</span></li>`;
+  const row = (title, by, href, note, art) => `<li>${art ? `<div class="lineup" aria-hidden="true">${art.slice(0, 3).map(k => `<img src="${k.startsWith('lib:') ? libArt(k.slice(4)) : kitThumb(k)}" alt="">`).join('')}</div>` : ''}<a class="btn small" href="${href}">Play</a> <strong>${esc(title)}</strong> <span class="muted small">${esc(by)}${note ? ' · ' + esc(note) : ''}</span></li>`;
   view.innerHTML = `<h1>Play a case</h1>
   <div class="panel folder" data-tab="Choose a case">
     <h3>Case files</h3><ul class="playlist">${lib.map(x => row(x.title, 'by ' + x.author, `#/play/lib/${x.slug}`, x.difficulty, x.art)).join('') || '<li class="muted">None available.</li>'}</ul>

@@ -2,8 +2,8 @@
 import {
   SIZES, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards, fontsReady,
-} from './render.js?v=202612311522';
-import { LETTERS } from './model.js?v=202612311522';
+} from './render.js?v=202612311547';
+import { LETTERS } from './model.js?v=202612311547';
 
 const PAPER = { letter: [215.9, 279.4], a4: [210, 297] };
 
@@ -15,20 +15,24 @@ const jpg = cv => cv.toDataURL('image/jpeg', 0.9);
 
 // Required on every printed page (Van Ryder Games).
 export const LEGAL = 'Artwork \u00a9 Van Ryder Games, used with permission. All other uses are expressly prohibited. Case Builder is not affiliated with Van Ryder Games.';
+// A case can add its own line, such as a credit for pictures that are not kit art.
+export const legalFor = c => c?.artNote ? `${LEGAL} ${c.artNote}` : LEGAL;
 
 // Card sheets: run the notice up the left margin, clear of the crop marks.
-function legalSide(doc, pw, ph) {
+function legalSide(doc, pw, ph, text) {
   doc.setFont('helvetica', 'normal'); doc.setFontSize(5.5); doc.setTextColor(90);
-  const w = doc.getTextWidth(LEGAL);
-  doc.text(LEGAL, 4.5, ph / 2 + w / 2, { angle: 90 });
+  const w = doc.getTextWidth(text);
+  doc.text(text, 4.5, ph / 2 + w / 2, { angle: 90 });
   doc.setTextColor(0);
 }
 // Full-page sheets: a thin strip along the bottom edge.
-function legalBottom(doc, pw, ph) {
+function legalBottom(doc, pw, ph, text) {
   doc.setFillColor(255, 255, 255);
   doc.rect(0, ph - 3.2, pw, 3.2, 'F');
   doc.setFont('helvetica', 'normal'); doc.setFontSize(5.5); doc.setTextColor(70);
-  doc.text(LEGAL, pw / 2, ph - 1.1, { align: 'center' });
+  const w = doc.getTextWidth(text);
+  if (w > pw - 8) doc.setFontSize(5.5 * (pw - 8) / w);
+  doc.text(text, pw / 2, ph - 1.1, { align: 'center' });
   doc.setTextColor(0);
 }
 
@@ -54,7 +58,7 @@ function addSheets(doc, items, size, opt, label, first) {
     });
     marks(doc, gx, gy, cw, ch, cols, usedRows, pw, ph, opt);
     tag(doc, `${label}: fronts, sheet ${p + 1}`, pw, ph);
-    legalSide(doc, pw, ph);
+    legalSide(doc, pw, ph, opt.legal);
     if (hasBacks) {
       addPage();
       chunk.forEach((it, i) => {
@@ -64,7 +68,7 @@ function addSheets(doc, items, size, opt, label, first) {
       });
       marks(doc, gx, gy, cw, ch, cols, usedRows, pw, ph, opt);
       tag(doc, `${label}: backs, sheet ${p + 1} (print on the reverse, flip on long edge)`, pw, ph);
-      legalSide(doc, pw, ph);
+      legalSide(doc, pw, ph, opt.legal);
     }
   }
   return pageCount;
@@ -131,7 +135,7 @@ async function addBriefing(doc, c, opt, first) {
   const s = Math.min(pw / SIZES.briefing.mmW, ph / SIZES.briefing.mmH);
   const w = SIZES.briefing.mmW * s, h = SIZES.briefing.mmH * s;
   doc.addImage(jpg(canvas), 'JPEG', (pw - w) / 2, (ph - h) / 2, w, h, undefined, 'FAST');
-  legalBottom(doc, pw, ph);
+  legalBottom(doc, pw, ph, legalFor(c));
 }
 
 export const PARTS = {
@@ -144,6 +148,7 @@ export const PARTS = {
 
 export async function buildPDF(c, parts, opt) {
   await fontsReady();
+  opt = { ...opt, legal: legalFor(c) };
   const doc = newDoc(opt.paper);
   const first = { done: false };
   for (const key of parts) {

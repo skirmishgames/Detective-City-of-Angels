@@ -159,7 +159,7 @@
     "foundAt": 29,
     "weapon": false,
     "image": {
-     "src": "kit:Male_Detective",
+     "src": "lib:fade-out/victim.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -176,7 +176,7 @@
     "foundAt": 8,
     "weapon": false,
     "image": {
-     "src": "kit:Female_HighSociety",
+     "src": "lib:fade-out/margo.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -193,7 +193,7 @@
     "foundAt": 11,
     "weapon": false,
     "image": {
-     "src": "kit:Male_Christas",
+     "src": "lib:fade-out/hask.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -210,7 +210,7 @@
     "foundAt": 34,
     "weapon": false,
     "image": {
-     "src": "kit:Male_Gangster2",
+     "src": "lib:fade-out/nick.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -227,7 +227,7 @@
     "foundAt": 32,
     "weapon": false,
     "image": {
-     "src": "kit:Female_Actress",
+     "src": "lib:fade-out/ruby.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -244,7 +244,7 @@
     "foundAt": 26,
     "weapon": false,
     "image": {
-     "src": "kit:Male_Detective",
+     "src": "lib:fade-out/rex.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -1125,7 +1125,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0
+     "y": 0.8
     }
    },
    {
@@ -1144,7 +1144,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0
+     "y": 0.8
     }
    },
    {
@@ -1163,7 +1163,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0
+     "y": 0.8
     }
    },
    {
@@ -1182,7 +1182,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0
+     "y": 0.8
     }
    },
    {
@@ -1201,7 +1201,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0
+     "y": 0.8
     }
    },
    {
@@ -1496,7 +1496,8 @@
   "settings": {
    "newCardPerSuspect": true,
    "portraits": true
-  }
+  },
+  "artNote": "Character portraits in this case are AI-generated, not Van Ryder Games artwork."
  },
  "images": {}
 }
