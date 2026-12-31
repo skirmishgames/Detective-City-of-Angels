@@ -1,22 +1,22 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612311554';
-import { KIT_ART } from './data/kit.js?v=202612311554';
-import { STEP_ICONS } from './icons.js?v=202612311554';
-import { GUIDE } from './guide.js?v=202612311554';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612311602';
+import { KIT_ART } from './data/kit.js?v=202612311602';
+import { STEP_ICONS } from './icons.js?v=202612311602';
+import { GUIDE } from './guide.js?v=202612311602';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612311554';
-import * as store from './store.js?v=202612311554';
+} from './model.js?v=202612311602';
+import * as store from './store.js?v=202612311602';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612311554';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612311554';
-import { buildPDF, PARTS, legalFor } from './print.js?v=202612311554';
-import { demoCase } from './data/demo.js?v=202612311554';
-import { playView } from './play.js?v=202612311554';
+} from './render.js?v=202612311602';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612311602';
+import { buildPDF, PARTS, legalFor } from './print.js?v=202612311602';
+import { demoCase } from './data/demo.js?v=202612311602';
+import { playView } from './play.js?v=202612311602';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -710,7 +710,7 @@ function aboutView() {
   <h2>Artwork credits</h2>
   <p><em>Detective: City of Angels</em> is designed by Evan Derrick, illustrated by Vincent Dutrait and published by <a href="https://vanrydergames.com/dcoa" rel="noopener">Van Ryder Games</a>.</p>
   <p>The card templates, suspect and evidence art, card backs, briefing sheet and City Planning Guide map come from the official Case Design Kit, © Van Ryder Games. <strong>Artwork used with permission from Van Ryder Games. All other uses are expressly prohibited.</strong></p>
-  <p>The character portraits in Fade Out are AI-generated (Google Gemini) and are not Van Ryder Games artwork.</p>
+  <p>The character and evidence pictures in Fade Out are AI-generated (Google Gemini) and are not Van Ryder Games artwork.</p>
   <p>The guide on this site summarises the Case Design Guide by Van Ryder Games. Cases made with the kit may not be sold or exchanged for money without Van Ryder Games' written permission.</p>
   <h2>Other credits</h2>
   <p>Fonts: Special Elite (Astigmatic), Courier Prime (Alan Dague-Greene), Permanent Marker (Font Diner), Caveat (Pablo Impallari) and Oswald (Vernon Adams), all under the SIL Open Font License. PDFs are made with jsPDF (MIT licence).</p>

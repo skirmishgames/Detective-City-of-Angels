@@ -286,7 +286,7 @@
     "foundAt": 15,
     "weapon": true,
     "image": {
-     "src": "kit:SmithWesson",
+     "src": "lib:fade-out/revolver.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -303,7 +303,7 @@
     "foundAt": 34,
     "weapon": true,
     "image": {
-     "src": "kit:Colt1911",
+     "src": "lib:fade-out/colt.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -320,7 +320,7 @@
     "foundAt": 29,
     "weapon": false,
     "image": {
-     "src": "kit:TornPostcard",
+     "src": "lib:fade-out/postcard.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -337,7 +337,7 @@
     "foundAt": 8,
     "weapon": false,
     "image": {
-     "src": "kit:Money",
+     "src": "lib:fade-out/policy.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -1465,7 +1465,7 @@
     "text": "The dead man in Rex Calloway's car is **Eddie Moss**, Rex's stunt double.\n\nPlace this card over Case card A. You may still ask about Case card A. Most suspects will go on talking about Rex's death. Now you know better.",
     "replaces": "card_A",
     "image": {
-     "src": "",
+     "src": "lib:fade-out/eddie.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -1477,7 +1477,7 @@
     "text": "The dead man has an old, badly healed collarbone break and a stuntman's calluses on both hands. Rex Calloway's studio medical file shows neither.\n\nDetectives may look at this card as if it were a Case card.",
     "replaces": "",
     "image": {
-     "src": "kit:BloodyRags",
+     "src": "lib:fade-out/coroner.webp",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -1522,7 +1522,7 @@
    "newCardPerSuspect": true,
    "portraits": true
   },
-  "artNote": "Character portraits in this case are AI-generated, not Van Ryder Games artwork."
+  "artNote": "Character and evidence pictures in this case are AI-generated, not Van Ryder Games artwork."
  },
  "images": {}
 }

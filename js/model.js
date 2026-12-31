@@ -1,5 +1,5 @@
 // Case data model, letters, response codes and text helpers.
-import { LOCATIONS } from './data/locations.js?v=202612311554';
+import { LOCATIONS } from './data/locations.js?v=202612311602';
 
 export const LETTERS = 'ABCDEFGHIJKL'.split('');
 export const MAX_CASE_CARDS = 12;

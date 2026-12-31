@@ -2,8 +2,8 @@
 import {
   SIZES, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, renderStandee, STANDEE, responseCards, fontsReady,
-} from './render.js?v=202612311554';
-import { LETTERS, suspects } from './model.js?v=202612311554';
+} from './render.js?v=202612311602';
+import { LETTERS, suspects } from './model.js?v=202612311602';
 
 const PAPER = { letter: [215.9, 279.4], a4: [210, 297] };
 
