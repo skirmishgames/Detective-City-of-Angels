@@ -2,12 +2,12 @@
 import {
   LETTERS, CARD_TYPES, suspects, cardName, letterOf, cellResponses, orderedCell, searchTitle, searchInstruction,
   lookLine, locName, migrate, sleuthResponse,
-} from './model.js?v=202612250045';
+} from './model.js?v=202612311522';
 import {
   fontsReady, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
-} from './render.js?v=202612250045';
-import * as store from './store.js?v=202612250045';
-import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612250045';
+} from './render.js?v=202612311522';
+import * as store from './store.js?v=202612311522';
+import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612311522';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = (s, el = document) => el.querySelector(s);
