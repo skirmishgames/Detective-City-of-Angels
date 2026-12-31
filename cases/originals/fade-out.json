@@ -159,7 +159,7 @@
     "foundAt": 29,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/victim.webp",
+     "src": "kit:Male_Detective",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -176,15 +176,10 @@
     "foundAt": 8,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/margo.webp",
+     "src": "kit:Female_HighSociety",
      "zoom": 1,
      "x": 0,
-     "y": 0,
-     "face": {
-      "x": 0.55,
-      "y": 0.29,
-      "w": 0.36
-     }
+     "y": 0
     }
    },
    {
@@ -198,15 +193,10 @@
     "foundAt": 11,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/hask.webp",
+     "src": "kit:Male_Christas",
      "zoom": 1,
      "x": 0,
-     "y": 0,
-     "face": {
-      "x": 0.49,
-      "y": 0.27,
-      "w": 0.36
-     }
+     "y": 0
     }
    },
    {
@@ -220,15 +210,10 @@
     "foundAt": 34,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/nick.webp",
+     "src": "kit:Male_Gangster2",
      "zoom": 1,
      "x": 0,
-     "y": 0,
-     "face": {
-      "x": 0.515,
-      "y": 0.28,
-      "w": 0.36
-     }
+     "y": 0
     }
    },
    {
@@ -236,21 +221,16 @@
     "type": "suspect",
     "name": "Ruby Vale",
     "role": "Starlet",
-    "text": "Rex's co-star, until she wasn't. Red roadster, red nails, **red eyes**.",
+    "text": "Rex's co-star, until she wasn't. Red roadster, red nails, **red lips**.",
     "frame": "",
     "faceUp": false,
     "foundAt": 32,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/ruby.webp",
+     "src": "kit:Female_Actress",
      "zoom": 1,
      "x": 0,
-     "y": 0,
-     "face": {
-      "x": 0.508,
-      "y": 0.25,
-      "w": 0.38
-     }
+     "y": 0
     }
    },
    {
@@ -264,15 +244,10 @@
     "foundAt": 26,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/rex.webp",
+     "src": "kit:Male_Detective",
      "zoom": 1,
      "x": 0,
-     "y": 0,
-     "face": {
-      "x": 0.557,
-      "y": 0.28,
-      "w": 0.38
-     }
+     "y": 0
     }
    },
    {
@@ -286,7 +261,7 @@
     "foundAt": 15,
     "weapon": true,
     "image": {
-     "src": "lib:fade-out/revolver.webp",
+     "src": "kit:SmithWesson",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -303,7 +278,7 @@
     "foundAt": 34,
     "weapon": true,
     "image": {
-     "src": "lib:fade-out/colt.webp",
+     "src": "kit:Colt1911",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -320,7 +295,7 @@
     "foundAt": 29,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/postcard.webp",
+     "src": "kit:TornPostcard",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -331,13 +306,13 @@
     "type": "evidence",
     "name": "Insurance policy",
     "role": "",
-    "text": "Life insurance on Rex Calloway: **$100,000**. Beneficiary: Margo Calloway.",
+    "text": "Life insurance on Rex Calloway. Pays **$100,000** in cash. Beneficiary: Margo Calloway.",
     "frame": "",
     "faceUp": false,
     "foundAt": 8,
     "weapon": false,
     "image": {
-     "src": "lib:fade-out/policy.webp",
+     "src": "kit:Money",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -1150,7 +1125,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0.8
+     "y": 0
     }
    },
    {
@@ -1169,7 +1144,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0.8
+     "y": 0
     }
    },
    {
@@ -1188,7 +1163,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0.8
+     "y": 0
     }
    },
    {
@@ -1207,7 +1182,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0.8
+     "y": 0
     }
    },
    {
@@ -1226,7 +1201,7 @@
      "src": "suspect",
      "zoom": 1,
      "x": 0,
-     "y": 0.8
+     "y": 0
     }
    },
    {
@@ -1465,7 +1440,7 @@
     "text": "The dead man in Rex Calloway's car is **Eddie Moss**, Rex's stunt double.\n\nPlace this card over Case card A. You may still ask about Case card A. Most suspects will go on talking about Rex's death. Now you know better.",
     "replaces": "card_A",
     "image": {
-     "src": "lib:fade-out/eddie.webp",
+     "src": "",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -1477,7 +1452,7 @@
     "text": "The dead man has an old, badly healed collarbone break and a stuntman's calluses on both hands. Rex Calloway's studio medical file shows neither.\n\nDetectives may look at this card as if it were a Case card.",
     "replaces": "",
     "image": {
-     "src": "lib:fade-out/coroner.webp",
+     "src": "kit:BloodyRags",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -1521,8 +1496,7 @@
   "settings": {
    "newCardPerSuspect": true,
    "portraits": true
-  },
-  "artNote": "Character and evidence pictures in this case are AI-generated, not Van Ryder Games artwork."
+  }
  },
  "images": {}
 }

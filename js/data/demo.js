@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612311612';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612312157';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -14,11 +14,11 @@ export function demoCase() {
     return k;
   };
   const A = card('victim', 'Lenny "Sugar" Vance', 'The victim', 'Trumpet player at Slapsy Maxie\'s. Found cold in his hotel room with an empty bottle of **sleeping pills**.', 'kit:Male_Shady', { faceUp: true, foundAt: 32 });
-  const B = card('suspect', 'Vera Lane', 'Nightclub singer', 'Sings with Lenny\'s band. Her mascara says she has been crying. Her eyes say she is **calculating**.', 'kit:Female_Singer', { faceUp: true, foundAt: 26 });
-  const C = card('suspect', 'Dr. Harold Pike', 'Physician', 'Pressed suit, steady hands, and a habit of checking his watch while **you** talk.', 'kit:Male_Doctor', { foundAt: 54 });
+  const B = card('suspect', 'Vera Lane', 'Nightclub singer', 'Sings with Lenny\'s band. Her voice says she has been crying. Her eyes say she is **calculating**.', 'kit:Female_Singer', { faceUp: true, foundAt: 26 });
+  const C = card('suspect', 'Dr. Harold Pike', 'Physician', 'Pressed suit, steady hands, and a habit of checking his watch while **you** talk.', 'kit:Male_Business', { foundAt: 54 });
   const D = card('suspect', 'Sal Moretti', 'Club manager', 'Runs the floor at Slapsy Maxie\'s for people who prefer not to be named. **Not** a patient man.', 'kit:Male_Gangster', { faceUp: true, foundAt: 9 });
-  const E = card('evidence', 'Rat poison', '', 'A dented tin of strychnine rat poison. Half empty. The lid has been wiped clean.', 'kit:RatPoison', { foundAt: 48, weapon: true });
-  const F = card('evidence', 'Chloroform', '', 'A small brown bottle of chloroform wrapped in a silk handkerchief embroidered "V".', 'kit:Chloroform', { foundAt: 26, weapon: true });
+  const E = card('evidence', 'Rat poison', '', 'A box of strychnine rat poison. Half empty, and wiped clean of fingerprints.', 'kit:RatPoison', { foundAt: 48, weapon: true });
+  const F = card('evidence', 'Chloroform', '', 'A brown bottle of chloroform. It was wrapped in a silk handkerchief embroidered "V".', 'kit:Chloroform', { foundAt: 26, weapon: true });
   const G = card('info', 'Pike blackmail', '', 'Lenny was blackmailing Dr. Pike.', '');
 
   c.outline = [
@@ -28,7 +28,7 @@ export function demoCase() {
     '- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.',
     '- Vera leaves the Frostonya by taxi at 11:40 p.m. and passes Pike on the stairs. Pike has come "to bring more pills". After midnight he laces Lenny\'s gin with strychnine, tips the pills into his bag and leaves the empty bottle to make it look like suicide.',
     '- Moretti plays cards at the Stag & Bull (22) from ten till two.',
-    '- Pike took the poison tin back to his office in the Bradbury Building (48).',
+    '- Pike took the poison back to his office in the Bradbury Building (48).',
     '- Lenny kept his record of Pike\'s payments in his horn case at Slapsy Maxie\'s (9).',
   ].join('\n');
   c.solution = { suspect: C.id, weapon: E.id, motives: ['To Keep a Secret', 'Money/Greed'] };
@@ -79,7 +79,7 @@ export function demoCase() {
   R(C, C, 'useful', '"I treat musicians, detective. Long nights, bad habits. I keep an office in the Bradbury Building, if you need a professional opinion."');
   R(C, D, 'useful', '"Moretti pays his bills. That\'s all I know about him."');
   R(C, D, 'lie', '"Moretti asked me once what dose of sleeping pills would stop a man\'s heart. I refused to answer, of course."');
-  R(C, E, 'useful', 'He studies the tin a moment too long. "Common enough. Every cellar in the city has one. Where did you say you found it?"');
+  R(C, E, 'useful', 'He studies the box a moment too long. "Common enough. Every cellar in the city has one. Where did you say you found it?"');
   R(C, E, 'lie', '"Strychnine? Then it wasn\'t the pills at all. I\'d look at whoever poured his drinks."');
   R(C, F, 'useful', '"Chloroform. Useless as a poison by mouth. Whoever owns that wanted someone quiet, not dead."');
   R(C, G, 'useful', '"Ridiculous." His jaw tightens. "I have nothing to hide and I\'ll say nothing more without my lawyer."');
@@ -90,7 +90,7 @@ export function demoCase() {
   R(D, C, 'useful', '"Pike? He writes prescriptions for my boys, no questions asked. Office up in the Bradbury Building (48)."');
   R(D, C, 'lie', '"Vera\'s doctor? She\'s the one who brought him around. Ask her what those two are cooking up."');
   R(D, D, 'useful', '"I said things to Lenny I shouldn\'t have. Doesn\'t mean I did anything."');
-  R(D, E, 'useful', '"We got rats at the club. We got traps for that. Never seen this tin."');
+  R(D, E, 'useful', '"We got rats at the club. We got traps for that. Never seen this box."');
   R(D, F, 'useful', '"That\'s Vera\'s. She keeps it in her purse. Says it\'s for headaches."');
   R(D, G, 'useful', '"Ha! Lenny had guts. Pike must have been sweating bullets."');
   R(D, G, 'lie', '"Lenny squeezed everybody. Including Vera. Did you know that?"', B.id);
@@ -109,7 +109,7 @@ export function demoCase() {
   S('location', 26, 'Vera\'s suite is all packed boxes and train timetables. In the wastebasket is a crumpled note in Lenny\'s hand: "Sign with that label and I tell them about Kansas City."');
   S('location', 9, 'The band is rehearsing without a trumpet. Lenny\'s horn case is still under the piano at Slapsy Maxie\'s. In the lining is a little black book: "H.P., $200, every Friday." The bartender whistles. "So that\'s why his doctor always looked sick."', 'take', G.id, { archive: true });
   S('location', 54, 'The coroner\'s report is fresh off the typewriter. Down the hall, a man in a pressed suit is asking the nurse what it says.', 'custom', '', { instruction: 'FLIP CASE CARD C AND PLACE DR. HAROLD PIKE AT (54). REVEAL MYSTERY CARD 1. ASK PIKE 1 FREE QUESTION.', archive: true });
-  S('location', 48, 'Pike\'s office is neat as a pin. In the bottom drawer, behind the medical journals, is a dented tin of rat poison.', 'take', E.id, { archive: true });
+  S('location', 48, 'Pike\'s office is neat as a pin. In the bottom drawer, behind the medical journals, is a half-empty box of rat poison.', 'take', E.id, { archive: true });
   S('other', '', 'Nobody here knew Lenny Vance or wants to. A cab driver who nearly ran you down presses a bill into your hand to forget all about it.', 'custom', '', { instruction: 'RECEIVE 1 SCRATCH' });
   S('location', 22, 'The barman at the Stag & Bull never heard of Lenny Vance, but he knows Sal Moretti. "Played cards in the back from ten till two that night. Lost, too. Ask any of the five fellas who took his money."');
 
@@ -134,7 +134,7 @@ export function demoCase() {
     'Vera Lane had reasons. She had loved Lenny once, and he swore he would ruin her record deal. The chloroform in her purse looked bad, too. But chloroform puts people to sleep; it doesn\'t lock their jaws. And her taxi left the Frostonya at 11:40, before anyone poured that last gin.',
     'Sal Moretti had reasons too. Two thousand of them. But dead men don\'t pay their debts, and Sal knew it. When Lenny died, he was losing at cards in the back of the Stag & Bull.',
     'The man with the most to lose was the one who walked in carrying a black bag. Dr. Harold Pike signed phony prescriptions for Moretti\'s men. If that came out, he would lose his licence, his good name and his freedom. Lenny found out, and he wanted $200 a week to keep quiet.',
-    'That night Pike brought Lenny a fresh bottle of sleeping pills. Vera passed him on the stairs. After midnight he poured Lenny a gin laced with strychnine. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.',
+    'That night Pike brought Lenny a fresh bottle of sleeping pills. Vera passed him on the stairs. After midnight he poured Lenny a gin laced with strychnine. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the poison back to his office in the Bradbury Building.',
     'Dr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.',
   ].join('\n\n');
   void uid; void A;

@@ -11,7 +11,7 @@
   "caseId": "CB-01",
   "author": "Ivan & Claude",
   "difficulty": "Gumshoe",
-  "outline": "- Lenny Vance, trumpet player, is found dead in his room at the Frostonya Apartment Hotel (32). It looks like he swallowed a bottle of sleeping pills.\n- Lenny got his pills from Dr. Harold Pike, who also writes prescriptions for Moretti's people. Lenny found out and blackmailed Pike.\n- Vera Lane is leaving the band for a record deal. Lenny threatened to tell the label about her past. She keeps chloroform for her \"migraines\" and to calm the club girls; it is a red herring.\n- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.\n- Vera leaves the Frostonya by taxi at 11:40 p.m. and passes Pike on the stairs. Pike has come \"to bring more pills\". After midnight he laces Lenny's gin with strychnine, tips the pills into his bag and leaves the empty bottle to make it look like suicide.\n- Moretti plays cards at the Stag & Bull (22) from ten till two.\n- Pike took the poison tin back to his office in the Bradbury Building (48).\n- Lenny kept his record of Pike's payments in his horn case at Slapsy Maxie's (9).",
+  "outline": "- Lenny Vance, trumpet player, is found dead in his room at the Frostonya Apartment Hotel (32). It looks like he swallowed a bottle of sleeping pills.\n- Lenny got his pills from Dr. Harold Pike, who also writes prescriptions for Moretti's people. Lenny found out and blackmailed Pike.\n- Vera Lane is leaving the band for a record deal. Lenny threatened to tell the label about her past. She keeps chloroform for her \"migraines\" and to calm the club girls; it is a red herring.\n- Sal Moretti is owed $2,000 by Lenny and threatened him in front of the band the night before.\n- Vera leaves the Frostonya by taxi at 11:40 p.m. and passes Pike on the stairs. Pike has come \"to bring more pills\". After midnight he laces Lenny's gin with strychnine, tips the pills into his bag and leaves the empty bottle to make it look like suicide.\n- Moretti plays cards at the Stag & Bull (22) from ten till two.\n- Pike took the poison back to his office in the Bradbury Building (48).\n- Lenny kept his record of Pike's payments in his horn case at Slapsy Maxie's (9).",
   "notes": "",
   "solution": {
    "suspect": "cardz5i9w1ffzl",
@@ -123,7 +123,7 @@
     "type": "suspect",
     "name": "Vera Lane",
     "role": "Nightclub singer",
-    "text": "Sings with Lenny's band. Her mascara says she has been crying. Her eyes say she is **calculating**.",
+    "text": "Sings with Lenny's band. Her voice says she has been crying. Her eyes say she is **calculating**.",
     "frame": "",
     "faceUp": true,
     "foundAt": 26,
@@ -146,7 +146,7 @@
     "foundAt": 54,
     "weapon": false,
     "image": {
-     "src": "kit:Male_Doctor",
+     "src": "kit:Male_Business",
      "zoom": 1,
      "x": 0,
      "y": 0
@@ -174,7 +174,7 @@
     "type": "evidence",
     "name": "Rat poison",
     "role": "",
-    "text": "A dented tin of strychnine rat poison. Half empty. The lid has been wiped clean.",
+    "text": "A box of strychnine rat poison. Half empty, and wiped clean of fingerprints.",
     "frame": "",
     "faceUp": false,
     "foundAt": 48,
@@ -191,7 +191,7 @@
     "type": "evidence",
     "name": "Chloroform",
     "role": "",
-    "text": "A small brown bottle of chloroform wrapped in a silk handkerchief embroidered \"V\".",
+    "text": "A brown bottle of chloroform. It was wrapped in a silk handkerchief embroidered \"V\".",
     "frame": "",
     "faceUp": false,
     "foundAt": 26,
@@ -359,7 +359,7 @@
      {
       "id": "rkhgn7aefzl",
       "kind": "useful",
-      "text": "He studies the tin a moment too long. \"Common enough. Every cellar in the city has one. Where did you say you found it?\"",
+      "text": "He studies the box a moment too long. \"Common enough. Every cellar in the city has one. Where did you say you found it?\"",
       "look": ""
      },
      {
@@ -435,7 +435,7 @@
      {
       "id": "r55wvvnpfzl",
       "kind": "useful",
-      "text": "\"We got rats at the club. We got traps for that. Never seen this tin.\"",
+      "text": "\"We got rats at the club. We got traps for that. Never seen this box.\"",
       "look": ""
      }
     ],
@@ -602,7 +602,7 @@
     "loc": 48,
     "suspect": "",
     "title": "",
-    "text": "Pike's office is neat as a pin. In the bottom drawer, behind the medical journals, is a dented tin of rat poison.",
+    "text": "Pike's office is neat as a pin. In the bottom drawer, behind the medical journals, is a half-empty box of rat poison.",
     "action": "take",
     "target": "cardjqe4hnlfzl",
     "place": "",
@@ -692,7 +692,7 @@
    "fontSize": 0,
    "sleuthDay": 8
   },
-  "epilogue": "Vera Lane had reasons. She had loved Lenny once, and he swore he would ruin her record deal. The chloroform in her purse looked bad, too. But chloroform puts people to sleep; it doesn't lock their jaws. And her taxi left the Frostonya at 11:40, before anyone poured that last gin.\n\nSal Moretti had reasons too. Two thousand of them. But dead men don't pay their debts, and Sal knew it. When Lenny died, he was losing at cards in the back of the Stag & Bull.\n\nThe man with the most to lose was the one who walked in carrying a black bag. Dr. Harold Pike signed phony prescriptions for Moretti's men. If that came out, he would lose his licence, his good name and his freedom. Lenny found out, and he wanted $200 a week to keep quiet.\n\nThat night Pike brought Lenny a fresh bottle of sleeping pills. Vera passed him on the stairs. After midnight he poured Lenny a gin laced with strychnine. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the tin back to his office in the Bradbury Building.\n\nDr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.",
+  "epilogue": "Vera Lane had reasons. She had loved Lenny once, and he swore he would ruin her record deal. The chloroform in her purse looked bad, too. But chloroform puts people to sleep; it doesn't lock their jaws. And her taxi left the Frostonya at 11:40, before anyone poured that last gin.\n\nSal Moretti had reasons too. Two thousand of them. But dead men don't pay their debts, and Sal knew it. When Lenny died, he was losing at cards in the back of the Stag & Bull.\n\nThe man with the most to lose was the one who walked in carrying a black bag. Dr. Harold Pike signed phony prescriptions for Moretti's men. If that came out, he would lose his licence, his good name and his freedom. Lenny found out, and he wanted $200 a week to keep quiet.\n\nThat night Pike brought Lenny a fresh bottle of sleeping pills. Vera passed him on the stairs. After midnight he poured Lenny a gin laced with strychnine. When it was over he tipped the pills into his bag, left the empty bottle on the nightstand and took the poison back to his office in the Bradbury Building.\n\nDr. Harold Pike killed Lenny Vance with rat poison, to keep his secret and his money.",
   "settings": {
    "newCardPerSuspect": true,
    "portraits": true
