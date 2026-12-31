@@ -1,22 +1,24 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612312157';
-import { KIT_ART } from './data/kit.js?v=202612312157';
-import { STEP_ICONS } from './icons.js?v=202612312157';
-import { GUIDE } from './guide.js?v=202612312157';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612312201';
+import { KIT_ART } from './data/kit.js?v=202612312201';
+import { STEP_ICONS } from './icons.js?v=202612312201';
+import { GUIDE } from './guide.js?v=202612312201';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612312157';
-import * as store from './store.js?v=202612312157';
+} from './model.js?v=202612312201';
+import * as store from './store.js?v=202612312201';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612312157';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612312157';
-import { buildPDF, PARTS, legalFor } from './print.js?v=202612312157';
-import { demoCase } from './data/demo.js?v=202612312157';
-import { playView } from './play.js?v=202612312157';
+} from './render.js?v=202612312201';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612312201';
+import { buildPDF, PARTS, legalFor } from './print.js?v=202612312201';
+import { demoCase } from './data/demo.js?v=202612312201';
+import { playView } from './play.js?v=202612312201';
+import { loadLibrary, loadLibraryCase } from './library.js?v=202612312201';
+import { picturesView, applyPictures, pictureCount } from './pictures.js?v=202612312201';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -113,11 +115,11 @@ function parseHash() {
 }
 async function route() {
   const { tab, sub, rest } = parseHash();
-  state.tab = ['guide', 'files', 'play', 'cases', 'build', 'print', 'submit', 'about'].includes(tab) ? tab : 'guide';
+  state.tab = ['guide', 'files', 'play', 'cases', 'build', 'print', 'submit', 'about', 'pictures'].includes(tab) ? tab : 'guide';
   state.playParts = rest;
   document.body.dataset.tab = state.tab;
   if (state.tab === 'build' && sub) state.step = STEPS.some(s => s[0] === sub) ? sub : 'story';
-  $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === state.tab));
+  $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (state.tab === 'pictures' ? 'files' : state.tab)));
   render();
   if (state.tab === 'guide' && sub) setTimeout(() => document.getElementById('g-' + sub)?.scrollIntoView(), 30);
   else window.scrollTo(0, 0);
@@ -131,6 +133,7 @@ function render() {
   else if (t === 'play') playView(view, state.playParts || []);
   else if (t === 'about') view.innerHTML = aboutView();
   else if (t === 'submit') submitView();
+  else if (t === 'pictures') picturesView(view, (state.playParts || [])[0]);
   else if (!state.c) view.innerHTML = noCaseView();
   else if (t === 'print') view.innerHTML = printView();
   else view.innerHTML = buildView();
@@ -201,23 +204,6 @@ async function openCase(c) {
 
 
 // ---------- case files (published library) ----------
-let library = null;
-async function loadLibrary() {
-  if (!library) library = fetch('cases/index.json', { cache: 'no-cache' }).then(r => r.json()).then(j => {
-    const need = j.playtestsNeeded || 3;
-    for (const x of j.cases) {
-      if (Array.isArray(x.playtests)) x.status = x.playtests.length >= need ? 'playtested' : 'untested';
-      x.need = need;
-    }
-    return j.cases;
-  });
-  return library;
-}
-const caseData = new Map();
-async function loadLibraryCase(entry) {
-  if (!caseData.has(entry.slug)) caseData.set(entry.slug, fetch(entry.data, { cache: 'no-cache' }).then(r => r.json()));
-  return caseData.get(entry.slug);
-}
 let libFilter = 'all', libStatus = '';
 const STATUS = {
   untested: { label: 'Needs playtest', note: 'Fewer than 3 playtests so far. Responses and clues may change after feedback.' },
@@ -249,6 +235,9 @@ async function filesView() {
   const shown = list.filter(x => (libFilter === 'all' || x.kind === libFilter) && (!libStatus || x.status === libStatus));
   const nStatus = k => list.filter(x => (libFilter === 'all' || x.kind === libFilter) && (!k || x.status === k)).length;
   const byslug = Object.fromEntries(list.map(x => [x.slug, x]));
+  const own = {};
+  for (const x of shown) if (x.data) own[x.slug] = await pictureCount(x.slug).catch(() => ({ n: 0 }));
+  if (state.tab !== 'files') return;
   const card = x => `<article class="libcard" id="lib-${x.slug}">
     ${x.art?.length ? lineup(x.art) : `<img class="cover" loading="lazy" src="${esc(x.cover)}" alt="Briefing for ${esc(x.title)}">`}
     <div class="libbody">
@@ -263,6 +252,7 @@ async function filesView() {
       ${x.kind === 'original' ? `<div class="btns">
           <a class="btn small red" href="#/play/lib/${x.slug}">Play</a>
           <button class="btn small" data-act="libpdf" data-slug="${x.slug}">Print set (PDF)</button>
+          <a class="btn small ghost" href="#/pictures/${x.slug}">${own[x.slug]?.n ? `Your pictures (${own[x.slug].n}${own[x.slug].off ? ', off' : ''})` : 'Add your own pictures'}</a>
           <button class="btn small ghost spoil" data-act="libdoc" data-doc="grid" data-slug="${x.slug}">Chisel grid</button>
           <button class="btn small ghost spoil" data-act="libdoc" data-doc="epilogue" data-slug="${x.slug}">Epilogue</button>
           <button class="btn small ghost" data-act="libcopy" data-slug="${x.slug}">Open a copy to edit</button>
@@ -314,6 +304,7 @@ function submitMail(c) {
     '- I wrote this case, or I have the author\'s permission to send it.',
     '- It can be published free on detective.skirmishgames.app, credited to the name above.',
     '- It will never be sold, and it may be edited for layout and typos.',
+    '- None of its pictures are AI-generated.',
     '',
     'The backup file is attached: ' + (c ? `${slug(c.title)}-backup.json` : '(attach your .json backup file)'),
   ].join('\n');
@@ -330,7 +321,7 @@ async function submitView() {
       <li><strong>Built in this tool.</strong> I need the backup file to add it to the site. Cases made as image or PDF sheets can't be imported.</li>
       <li><strong>Complete:</strong> every suspect has a most useful response for every Case card, there's a briefing and an epilogue, and the <a href="#/build/checks">Checks</a> page shows no errors.</li>
       <li><strong>Played at least once</strong>, ideally. It will be listed as Needs playtest until 3 playtests are logged.</li>
-      <li><strong>Pictures you're allowed to share:</strong> the kit art, your own photos or drawings, or public-domain images. No characters or logos from films, cartoons or other games.</li>
+      <li><strong>Pictures you're allowed to share:</strong> the kit art, your own photos or drawings, or public-domain images. No characters or logos from films, cartoons or other games. <strong>No AI-generated pictures.</strong></li>
       <li><strong>Free forever.</strong> Fan cases can't be sold.</li>
     </ul>
   </div>
@@ -825,7 +816,7 @@ const ACTIONS = {
     el.disabled = true;
     try {
       const data = await loadLibraryCase(entry);
-      const name = await buildPDF(migrate(JSON.parse(JSON.stringify(data.case))), Object.keys(PARTS), { ...printOpts(), progress: t => { prog.textContent = `Drawing: ${t} ...`; } });
+      const name = await buildPDF(await applyPictures(migrate(JSON.parse(JSON.stringify(data.case))), entry.slug), Object.keys(PARTS), { ...printOpts(), progress: t => { prog.textContent = `Drawing: ${t} ...`; } });
       prog.textContent = `Saved ${name}. Print at 100% (actual size).`;
     } catch (e) { prog.textContent = e.message || 'Could not make the PDF.'; }
     el.disabled = false;

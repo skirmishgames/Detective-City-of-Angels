@@ -482,3 +482,17 @@ body[data-tab="about"] main > h1::after { display: block; background-image: url(
   .btn.small, .chip, .steps a, .seg button, .resp select { min-height: 40px; }
   .btn { min-height: 42px; }
 }
+
+/* Your own pictures */
+.picgrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); align-items: start; }
+.picslot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; }
+.picslot h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.picslot h3 span { font-weight: 400; }
+.picprev { display: grid; place-items: center; min-height: 120px; margin-bottom: .6rem; border-radius: 6px; overflow: hidden; background: rgba(128,128,128,.12); text-align: center; }
+.picprev canvas { width: 100%; height: auto; display: block; }
+.picprev.covered { aspect-ratio: 750 / 715; place-items: start; }
+.picprev.covered.mys { aspect-ratio: 750 / 470; }
+.picuse { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 .3rem; min-height: 32px; }
+.facepick { position: relative; cursor: crosshair; margin: .4rem 0; line-height: 0; }
+.facepick img { width: 100%; border-radius: 6px; }
+.facepick i { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px #000; pointer-events: none; }

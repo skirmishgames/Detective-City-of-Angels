@@ -1,8 +1,8 @@
 // Canvas renderers for every printed component. Sizes are print pixels.
-import { imageURL } from './store.js?v=202612312157';
+import { imageURL } from './store.js?v=202612312201';
 import {
   LETTERS, frameOf, cardByLetter, assignCodes, searchInstruction, searchTitle, lookLine, CARD_TYPES, locName, cardName,
-} from './model.js?v=202612312157';
+} from './model.js?v=202612312201';
 
 export const SIZES = {
   case: { w: 750, h: 1165, mmW: 57.15, mmH: 88.9 },      // 2.25 x 3.5 in
@@ -328,7 +328,7 @@ export async function renderSearchFront(c, s) {
       const scale = Math.max(w / im.width, imgH / sh);
       const dw = im.width * scale, dh = sh * scale;
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, imgH); ctx.clip();
-      ctx.drawImage(im, 0, 0, im.width, sh, (w - dw) / 2, (imgH - dh) / 2, dw, dh);
+      ctx.drawImage(im, 0, 0, im.width, sh, (w - dw) / 2, (imgH - dh) * (src.startsWith('card:') ? 0.12 : 0.5), dw, dh); // portraits: keep the face in view
       ctx.restore();
     } else {
       const cardImg = src.startsWith('card:') ? c.cards.find(k => k.id === src.slice(5))?.image : s.image;

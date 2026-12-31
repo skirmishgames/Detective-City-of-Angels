@@ -2,12 +2,13 @@
 import {
   LETTERS, CARD_TYPES, suspects, cardName, letterOf, cellResponses, orderedCell, searchTitle, searchInstruction,
   lookLine, locName, migrate, sleuthResponse,
-} from './model.js?v=202612312157';
+} from './model.js?v=202612312201';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
-} from './render.js?v=202612312157';
-import * as store from './store.js?v=202612312157';
-import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612312157';
+} from './render.js?v=202612312201';
+import * as store from './store.js?v=202612312201';
+import { applyPictures } from './pictures.js?v=202612312201';
+import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612312201';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = (s, el = document) => el.querySelector(s);
@@ -32,6 +33,7 @@ async function loadGame(src, id) {
     if (!c) throw new Error('That case is not saved in this browser.');
   }
   c = migrate(JSON.parse(JSON.stringify(c)));
+  if (src === 'lib') c = await applyPictures(c, id).catch(() => c);
   const key = `dcoa-play-${src}-${id}`;
   let st = null;
   try { st = JSON.parse(localStorage.getItem(key) || 'null'); } catch { st = null; }
@@ -175,7 +177,7 @@ function drawSetup() {
           <li>This device belongs to the Chisel. Read the briefing aloud, or pass the device around.</li>
           <li>Follow the setup in brackets as you read: markers and standees go on the board. Case cards are flipped for you.</li>
         </ul>
-        <p class="small"><a href="#/play">How playing without printing works</a></p>
+        <p class="small"><a href="#/play">How playing without printing works</a>${G.src === 'lib' ? ` · <a href="#/pictures/${G.id}">Add your own pictures</a> (Chisel only)` : ''}</p>
       </div>
       <article class="paper briefing-read">
         <div class="bhead">CASE: ${esc(c.title)}${c.caseId ? ` <span class="cid">${esc(c.caseId)}</span>` : ''}</div>

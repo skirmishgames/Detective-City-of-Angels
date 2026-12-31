@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612312157';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612312201';
 
 export function demoCase() {
   const c = newCase('The Last Encore');

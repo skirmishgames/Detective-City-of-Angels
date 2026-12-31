@@ -1,5 +1,5 @@
 // Browser storage (IndexedDB). Cases are JSON; pictures are Blobs in their own store.
-import { migrate, uid } from './model.js?v=202612312157';
+import { migrate, uid } from './model.js?v=202612312201';
 
 const DB = 'dcoa-case-builder';
 let dbp;
@@ -73,6 +73,14 @@ export async function imageURL(id) {
   urlCache.set(id, u);
   return u;
 }
+// Your own pictures for a published case: one record per case, kept beside the pictures.
+export const getPictures = slug => tx('images', 'readonly', s => req(s.get('pics:' + slug)));
+export const putPictures = (slug, rec) => tx('images', 'readwrite', s => req(s.put({ pics: rec.pics, off: !!rec.off, id: 'pics:' + slug })));
+export async function deleteImages(ids) {
+  await tx('images', 'readwrite', s => { for (const id of ids) s.delete(id); });
+  for (const id of ids) { if (urlCache.has(id)) URL.revokeObjectURL(urlCache.get(id)); urlCache.delete(id); }
+}
+export async function imageData(id) { const b = await imageBlob(id); return b ? toDataURL(b) : null; }
 async function imageBlob(id) {
   const rec = await tx('images', 'readonly', s => req(s.get(id)));
   return rec?.blob || null;
