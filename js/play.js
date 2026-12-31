@@ -2,12 +2,12 @@
 import {
   LETTERS, CARD_TYPES, suspects, cardName, letterOf, cellResponses, orderedCell, searchTitle, searchInstruction,
   lookLine, locName, migrate, sleuthResponse,
-} from './model.js?v=202612311547';
+} from './model.js?v=202612311554';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack, renderSearchFront,
-} from './render.js?v=202612311547';
-import * as store from './store.js?v=202612311547';
-import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612311547';
+} from './render.js?v=202612311554';
+import * as store from './store.js?v=202612311554';
+import { LOCATIONS, MOTIVES } from './data/locations.js?v=202612311554';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = (s, el = document) => el.querySelector(s);
@@ -108,7 +108,7 @@ const HOWTO = `<div class="panel howto"><h2>Playing without printing</h2>
   <h3>What you need</h3>
   <ul>
     <li><strong>One device for the Chisel.</strong> An iPad works best: cards are big enough to pass around the table. A phone works too.</li>
-    <li><strong>A stand-in for each suspect.</strong> Any spare standee or token with a sticky note.</li>
+    <li><strong>A stand-in for each suspect.</strong> Print the Standees sheet, or use any spare standee or token with a sticky note.</li>
     <li><strong>Investigation sheets</strong> or paper for the detectives.</li>
   </ul>
   <h3>How a turn works</h3>

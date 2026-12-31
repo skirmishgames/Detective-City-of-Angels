@@ -1,22 +1,22 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612311547';
-import { KIT_ART } from './data/kit.js?v=202612311547';
-import { STEP_ICONS } from './icons.js?v=202612311547';
-import { GUIDE } from './guide.js?v=202612311547';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612311554';
+import { KIT_ART } from './data/kit.js?v=202612311554';
+import { STEP_ICONS } from './icons.js?v=202612311554';
+import { GUIDE } from './guide.js?v=202612311554';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612311547';
-import * as store from './store.js?v=202612311547';
+} from './model.js?v=202612311554';
+import * as store from './store.js?v=202612311554';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612311547';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612311547';
-import { buildPDF, PARTS, legalFor } from './print.js?v=202612311547';
-import { demoCase } from './data/demo.js?v=202612311547';
-import { playView } from './play.js?v=202612311547';
+} from './render.js?v=202612311554';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612311554';
+import { buildPDF, PARTS, legalFor } from './print.js?v=202612311554';
+import { demoCase } from './data/demo.js?v=202612311554';
+import { playView } from './play.js?v=202612311554';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -614,7 +614,7 @@ function printOpts() {
 }
 function printView() {
   const c = state.c, o = printOpts();
-  const counts = { briefing: 1, case: c.cards.length, mystery: c.mystery.length, search: c.search.length, response: responseCards(c).length };
+  const counts = { briefing: 1, case: c.cards.length, mystery: c.mystery.length, search: c.search.length, response: responseCards(c).length, standee: suspects(c).length };
   return `<h1>Print ${esc(c.title || 'your case')}</h1>
   <div class="panel folder" data-tab="Print settings">
     <div class="row">
@@ -627,7 +627,7 @@ function printView() {
     <div class="btns">${Object.entries(PARTS).map(([k, p]) => `<button class="btn ghost" data-act="pdf" data-part="${k}" ${counts[k] ? '' : 'disabled'}>${p.label} (${counts[k]})</button>`).join('')}</div>
     <div class="btns"><button class="btn" data-act="pdf" data-part="all">Everything in one PDF</button></div>
     <div class="progress" id="pdfProgress"></div>
-    <p class="small muted">Sizes: Case and Mystery cards 2.25 x 3.5 in, Response cards 3 x 3 in, Search cards 1.77 x 2.68 in. Response cards need the ARC sleeve from the game.</p>
+    <p class="small muted">Sizes: Case and Mystery cards 2.25 x 3.5 in, Response cards 3 x 3 in, Search cards 1.77 x 2.68 in, standees 1.25 x 1.5 in plus a strip for the base. Response cards need the ARC sleeve from the game.</p>
   </div>
   <div class="panel"><h2>For the Chisel and the designer</h2>
     <div class="btns">
@@ -660,7 +660,8 @@ function docHTML(kind, c = state.c) {
   .map{position:relative}.map img{width:100%;display:block}
   .pin{position:absolute;transform:translate(-50%,-50%);width:22pt;height:22pt;border:3pt solid #c00;border-radius:4pt}
   ul{margin:0;padding-left:14pt}
-  body{padding-bottom:12pt}
+  body{padding-bottom:12pt;background:#fff!important}
+  td .code{display:inline;padding:0 2pt;margin:0 3pt 0 0;font:700 7pt/1 "Courier Prime",monospace;border-radius:2pt;background:#111;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .legal{position:fixed;left:0;right:0;bottom:0;font:6.5pt Arial,sans-serif;color:#555;text-align:center;background:#fff;padding-top:2pt}`;
   const fonts = `<link rel="stylesheet" href="${base}css/styles.css" media="none" onload="this.media='all'">`;
   let body = '';
@@ -925,7 +926,7 @@ const ACTIONS = {
   upload(el) { pendingUpload = el.dataset.path; filePick.click(); },
   setimg(el) {
     const im = getPath(state.c, el.dataset.path) || {};
-    setPath(state.c, el.dataset.path, { ...im, src: el.dataset.src, zoom: 1, x: 0, y: 0 });
+    setPath(state.c, el.dataset.path, { ...im, src: el.dataset.src, zoom: 1, x: 0, y: 0, face: undefined });
     changedStructure();
   },
   pickSus(el) { state.respSuspect = el.dataset.id; rerender(); },

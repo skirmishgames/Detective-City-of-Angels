@@ -1,9 +1,9 @@
 // Printable PDFs (jsPDF). Cards print at actual size with crop marks on shared edges.
 import {
   SIZES, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
-  renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards, fontsReady,
-} from './render.js?v=202612311547';
-import { LETTERS } from './model.js?v=202612311547';
+  renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, renderStandee, STANDEE, responseCards, fontsReady,
+} from './render.js?v=202612311554';
+import { LETTERS, suspects } from './model.js?v=202612311554';
 
 const PAPER = { letter: [215.9, 279.4], a4: [210, 297] };
 
@@ -138,12 +138,43 @@ async function addBriefing(doc, c, opt, first) {
   legalBottom(doc, pw, ph, legalFor(c));
 }
 
+// Suspect standees: fold-over pairs, two to a row, those who start on the board first.
+async function addStandees(doc, c, opt, first) {
+  const sus = suspects(c).slice().sort((a, b) => Number(!!b.faceUp) - Number(!!a.faceUp));
+  if (!sus.length) return;
+  const [pw, ph] = PAPER[opt.paper] || PAPER.letter;
+  const { mmW, mmH } = STANDEE;
+  const gapX = 18, rowH = mmH + 14, top = 36, x0 = (pw - 2 * mmW - gapX) / 2;
+  const per = 2 * Math.floor((ph - top - 12) / rowH);
+  for (let i = 0; i < sus.length; i++) {
+    const n = i % per;
+    if (!n) {
+      if (first.done) doc.addPage(); else first.done = true;
+      legalSide(doc, pw, ph, opt.legal);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(30);
+      doc.text('Suspect standees (Chisel only)', x0, 14);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+      doc.text(['Print at 100% on card stock. Cut out each pair as a block, fold on the dashed line with the pictures outside and glue.', 'When dry, cut around the arch. Slot the name strip into a standee base from the game.'], x0, 19.5);
+    }
+    const s = sus[i], x = x0 + (n % 2) * (mmW + gapX), y = top + Math.floor(n / 2) * rowH;
+    doc.addImage(jpg((await renderStandee(c, s)).canvas), 'JPEG', x, y, mmW, mmH, undefined, 'FAST');
+    doc.setDrawColor(90); doc.setLineWidth(0.2); doc.setLineDashPattern([1, 1], 0);
+    doc.line(x + mmW / 2, y - 3, x + mmW / 2, y + mmH + 3);
+    doc.setLineDashPattern([], 0);
+    doc.setFontSize(7.5); doc.setTextColor(90);
+    doc.text(s.faceUp ? 'Starts on the board' : 'Keep hidden until a card places them', x + mmW / 2, y + mmH + 6, { align: 'center' });
+    doc.setTextColor(0);
+    opt.progress?.(`Standee ${i + 1}`);
+  }
+}
+
 export const PARTS = {
   briefing: { label: 'Detective briefing' },
   case: { label: 'Case cards', items: caseItems, size: 'case' },
   mystery: { label: 'Mystery cards', items: mysteryItems, size: 'case' },
   search: { label: 'Search cards', items: searchItems, size: 'search' },
   response: { label: 'Response cards', items: responseItems, size: 'response' },
+  standee: { label: 'Standees' },
 };
 
 export async function buildPDF(c, parts, opt) {
@@ -154,6 +185,7 @@ export async function buildPDF(c, parts, opt) {
   for (const key of parts) {
     const P = PARTS[key];
     if (key === 'briefing') { opt.progress?.('Briefing'); await addBriefing(doc, c, opt, first); continue; }
+    if (key === 'standee') { await addStandees(doc, c, opt, first); continue; }
     const items = await P.items(c, opt);
     if (items.length) addSheets(doc, items, SIZES[P.size], opt, P.label, first);
   }

@@ -1,8 +1,8 @@
 // Canvas renderers for every printed component. Sizes are print pixels.
-import { imageURL } from './store.js?v=202612311547';
+import { imageURL } from './store.js?v=202612311554';
 import {
-  LETTERS, frameOf, cardByLetter, assignCodes, searchInstruction, searchTitle, lookLine, CARD_TYPES, locName,
-} from './model.js?v=202612311547';
+  LETTERS, frameOf, cardByLetter, assignCodes, searchInstruction, searchTitle, lookLine, CARD_TYPES, locName, cardName,
+} from './model.js?v=202612311554';
 
 export const SIZES = {
   case: { w: 750, h: 1165, mmW: 57.15, mmH: 88.9 },      // 2.25 x 3.5 in
@@ -474,6 +474,16 @@ function drawPortrait(ctx, im, card, cy) {
   ctx.beginPath();
   ctx.ellipse(0, cy, rw / 2, rh / 2, 0, 0, Math.PI * 2);
   ctx.clip();
+  const face = card.image.face;
+  if (face) {
+    // face: centre (x, y) and width of the head, as fractions of the picture.
+    const sw = face.w * im.width, sh = sw * rh / rw;
+    ctx.drawImage(im, face.x * im.width - sw / 2, face.y * im.height - sh / 2, sw, sh, -rw / 2, cy - rh / 2, rw, rh);
+    ctx.restore();
+    ctx.beginPath(); ctx.ellipse(0, cy, rw / 2, rh / 2, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(80,60,40,.45)'; ctx.lineWidth = 3; ctx.stroke();
+    return;
+  }
   const kit = card.image.src.startsWith('kit:');
   // Kit art: use the face area at the top of the card.
   const sx = 0, sy = 0, sw = im.width, sh = kit ? im.height * 0.58 : im.height;
@@ -488,6 +498,48 @@ function drawPortrait(ctx, im, card, cy) {
   ctx.ellipse(0, cy, rw / 2, rh / 2, 0, 0, Math.PI * 2);
   ctx.strokeStyle = 'rgba(80,60,40,.45)'; ctx.lineWidth = 3; ctx.stroke();
   ctx.restore();
+}
+
+// ---------- suspect standees ----------
+// Front and back side by side. Fold down the middle, glue, then cut around the arch.
+// The strip at the bottom goes into the standee base.
+export const STANDEE = { mmW: 63.5, mmH: 42.5, artH: 37.5 };
+export async function renderStandee(c, card) {
+  const D = 400 / 25.4;
+  const W = Math.round(STANDEE.mmW / 2 * D), A = Math.round(STANDEE.artH * D), H = Math.round(STANDEE.mmH * D);
+  const cv = canvas(W * 2, H), ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W * 2, H);
+  const im = await loadSrc(card.image?.src, c);
+  const shape = x => {
+    ctx.beginPath();
+    ctx.moveTo(x, H); ctx.lineTo(x, W / 2);
+    ctx.arc(x + W / 2, W / 2, W / 2, Math.PI, 0);
+    ctx.lineTo(x + W, H); ctx.closePath();
+  };
+  for (const x of [0, W]) {
+    ctx.save(); shape(x); ctx.clip();
+    ctx.fillStyle = '#5b4b3a'; ctx.fillRect(x, 0, W, H);
+    if (im) {
+      const kit = card.image.src.startsWith('kit:'), face = card.image.face;
+      const picH = kit ? im.height * 0.59 : im.height;
+      let sw = im.width * (face ? Math.min(0.72, face.w * 1.8) : kit ? 0.78 : 1), sh = sw * A / W;
+      if (sh > picH) { sh = picH; sw = sh * W / A; }
+      const cx = face ? face.x * im.width : im.width / 2;
+      const cy = face ? face.y * im.height + sh * 0.14 : sh / 2;
+      const sx = Math.max(0, Math.min(im.width - sw, cx - sw / 2)), sy = Math.max(0, Math.min(picH - sh, cy - sh / 2));
+      ctx.drawImage(im, sx, sy, sw, sh, x, 0, W, A);
+    }
+    ctx.fillStyle = '#efe6cf'; ctx.fillRect(x, A, W, H - A);
+    ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const name = cardName(c, card).toUpperCase();
+    let ts = 34;
+    ctx.font = `700 ${ts}px ${FONT.type}`;
+    while (ctx.measureText(name).width > W - 40 && ts > 16) { ts -= 1; ctx.font = `700 ${ts}px ${FONT.type}`; }
+    ctx.fillText(name, x + W / 2, (A + H) / 2);
+    ctx.restore();
+    shape(x); ctx.strokeStyle = '#555'; ctx.lineWidth = 2; ctx.stroke();
+  }
+  return { canvas: cv };
 }
 
 export function responseCards(c) { return assignCodes(c).cards; }

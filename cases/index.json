@@ -12,14 +12,15 @@
    "blurb": "Hollywood, 1946. Movie star Rex Calloway is found shot in his convertible below the Hollywoodland Sign, his famous face gone. His wife identified him in under a minute. The studio wants it called an accident.",
    "data": "cases/originals/fade-out.json",
    "cover": "cases/originals/fade-out.jpg",
-   "version": "1.5",
+   "version": "1.5.1",
    "changes": [
     "1.1: Briefing rewritten in the Captain's voice, with leads to the morgue, Grauman's (25) and the money. Grauman's added to the locations of interest.",
     "1.2: added the All Other Locations Search card (RECEIVE 1 SCRATCH). Solve tokens are now locked until Mystery card 1 is revealed. Locations of interest sorted by number.",
     "Added a voiced recording of the briefing (Play page and Case files).",
     "1.3: story check. Fixed several clues and answers that contradicted each other, and the epilogue now clears each innocent suspect with facts the detectives could find. The briefing and its recording are unchanged.",
     "1.4: changes after the first playtest. Ruby Vale's search card and the epilogue now explain her motive, eight weak lies are rewritten, and suspects lie less often in Sleuth mode. The briefing and its recording are unchanged.",
-    "1.5: new portraits for the victim and the suspects, made for this case, so nobody looks like a character from an official case. The story and answers are unchanged."
+    "1.5: new portraits for the victim and the suspects, made for this case, so nobody looks like a character from an official case. The story and answers are unchanged.",
+     "1.5.1: the print set now has fold-over suspect standees, and the small portraits on the Response cards show the faces."
    ],
    "playtests": [
     {
