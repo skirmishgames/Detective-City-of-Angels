@@ -2,8 +2,9 @@
 import {
   SIZES, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, renderStandee, STANDEE, responseCards, fontsReady,
-} from './render.js?v=202612312201';
-import { LETTERS, suspects } from './model.js?v=202612312201';
+} from './render.js?v=202701012214';
+import { renderChiselPages } from './chisel.js?v=202701012214';
+import { LETTERS, suspects } from './model.js?v=202701012214';
 
 const PAPER = { letter: [215.9, 279.4], a4: [210, 297] };
 
@@ -192,6 +193,24 @@ export async function buildPDF(c, parts, opt) {
   if (!first.done) throw new Error('Nothing to print yet.');
   const slug = (c.title || 'case').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'case';
   const name = `${slug}-${parts.length === 1 ? parts[0] : 'print-set'}.pdf`;
+  doc.save(name);
+  return name;
+}
+
+// Chisel grid (landscape) and epilogue (portrait) in one file.
+export async function buildChiselPDF(c, opt) {
+  const { jsPDF } = window.jspdf;
+  const size = PAPER[opt.paper] || PAPER.letter, text = legalFor(c);
+  let doc = null;
+  for (const p of await renderChiselPages(c, size)) {
+    const o = p.land ? 'landscape' : 'portrait';
+    if (doc) doc.addPage(size, o); else doc = new jsPDF({ unit: 'mm', format: size, orientation: o, compress: true });
+    const [w, h] = p.land ? [size[1], size[0]] : size;
+    doc.addImage(p.canvas.toDataURL('image/png'), 'PNG', 0, 0, w, h, undefined, 'FAST');
+    legalBottom(doc, w, h, text);
+  }
+  const slug = (c.title || 'case').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'case';
+  const name = `${slug}-chisel-pages.pdf`;
   doc.save(name);
   return name;
 }

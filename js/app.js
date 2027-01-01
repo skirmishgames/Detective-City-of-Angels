@@ -1,24 +1,24 @@
 // Case Builder app: views, forms and actions.
-import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202612312201';
-import { KIT_ART } from './data/kit.js?v=202612312201';
-import { STEP_ICONS } from './icons.js?v=202612312201';
-import { GUIDE } from './guide.js?v=202612312201';
+import { LOCATIONS, DISTRICTS, MOTIVES } from './data/locations.js?v=202701012214';
+import { KIT_ART } from './data/kit.js?v=202701012214';
+import { STEP_ICONS } from './icons.js?v=202701012214';
+import { GUIDE } from './guide.js?v=202701012214';
 import {
   LETTERS, CARD_TYPES, MAX_CASE_CARDS, MAX_MYSTERY, newCase, newCard, newSearch, newMystery, newResponse,
   suspects, cardName, letterOf, frameOf, cellResponses, setCell, orderedCell, assignCodes, allResponses,
   searchTitle, searchInstruction, lookLine, locName, locLabel, locRefs, getPath, setPath, wordCount, uid, migrate, sleuthResponse,
-} from './model.js?v=202612312201';
-import * as store from './store.js?v=202612312201';
+} from './model.js?v=202701012214';
+import * as store from './store.js?v=202701012214';
 import {
   fontsReady, kitThumb, libArt, renderCaseCard, renderCaseBack, renderMysteryFront, renderMysteryBack,
   renderSearchFront, renderSearchBack, renderResponseCard, renderBriefing, responseCards,
-} from './render.js?v=202612312201';
-import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202612312201';
-import { buildPDF, PARTS, legalFor } from './print.js?v=202612312201';
-import { demoCase } from './data/demo.js?v=202612312201';
-import { playView } from './play.js?v=202612312201';
-import { loadLibrary, loadLibraryCase } from './library.js?v=202612312201';
-import { picturesView, applyPictures, pictureCount } from './pictures.js?v=202612312201';
+} from './render.js?v=202701012214';
+import { runChecks, districtsUsed, placeNumbers } from './checks.js?v=202701012214';
+import { buildPDF, buildChiselPDF, PARTS, legalFor } from './print.js?v=202701012214';
+import { demoCase } from './data/demo.js?v=202701012214';
+import { playView } from './play.js?v=202701012214';
+import { loadLibrary, loadLibraryCase } from './library.js?v=202701012214';
+import { picturesView, applyPictures, pictureCount } from './pictures.js?v=202701012214';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -134,7 +134,7 @@ function render() {
   else if (t === 'about') view.innerHTML = aboutView();
   else if (t === 'submit') submitView();
   else if (t === 'pictures') picturesView(view, (state.playParts || [])[0]);
-  else if (!state.c) view.innerHTML = noCaseView();
+  else if (!state.c) view.innerHTML = (t === 'print' ? printPointer : '') + noCaseView();
   else if (t === 'print') view.innerHTML = printView();
   else view.innerHTML = buildView();
   afterRender();
@@ -191,6 +191,7 @@ async function casesView() {
       <button class="btn small ghost" data-act="del" data-id="${c.id}">Delete</button>
     </div></div>`).join('')}</div>` : '<div class="panel empty">No cases yet. Start a new one or load the example case to see how it works.</div>'}`;
 }
+const printPointer = '<div class="panel"><p><strong>Printing a published case?</strong> Each one has its own print buttons on the <a href="#/files">Case files</a> page. This page is for cases you build yourself.</p></div>';
 function noCaseView() {
   return `<div class="panel empty"><h2>No case open</h2><p>Start a new case, or load the example to see a finished one.</p>
   <div class="btns" style="justify-content:center"><button class="btn" data-act="newcase">New case</button><button class="btn ghost" data-act="demo">Load the example case</button><a class="btn ghost" href="#/cases">Your cases</a></div></div>`;
@@ -252,9 +253,9 @@ async function filesView() {
       ${x.kind === 'original' ? `<div class="btns">
           <a class="btn small red" href="#/play/lib/${x.slug}">Play</a>
           <button class="btn small" data-act="libpdf" data-slug="${x.slug}">Print set (PDF)</button>
+          <button class="btn small ghost spoil" data-act="libchisel" data-slug="${x.slug}">Chisel pages (PDF)</button>
+          ${paperSelect()}
           <a class="btn small ghost" href="#/pictures/${x.slug}">${own[x.slug]?.n ? `Your pictures (${own[x.slug].n}${own[x.slug].off ? ', off' : ''})` : 'Add your own pictures'}</a>
-          <button class="btn small ghost spoil" data-act="libdoc" data-doc="grid" data-slug="${x.slug}">Chisel grid</button>
-          <button class="btn small ghost spoil" data-act="libdoc" data-doc="epilogue" data-slug="${x.slug}">Epilogue</button>
           <button class="btn small ghost" data-act="libcopy" data-slug="${x.slug}">Open a copy to edit</button>
           ${x.status ? `<a class="btn small" href="${feedbackMail(x)}">Send feedback</a>` : ''}
         </div><div class="progress" id="libprog-${x.slug}"></div>
@@ -600,8 +601,18 @@ function briefingStep() {
 }
 
 // ---------- print ----------
+// Letter in North America and a few neighbours, A4 everywhere else.
+function defaultPaper() {
+  const [lang, ...rest] = (navigator.language || 'en-US').split('-');
+  const region = rest.find(r => /^[A-Z]{2}$/i.test(r))?.toUpperCase();
+  if (!region) return lang === 'en' ? 'letter' : 'a4';
+  return ['US', 'CA', 'MX', 'PH', 'PR', 'CL', 'CO', 'CR', 'GT', 'PA', 'DO', 'VE'].includes(region) ? 'letter' : 'a4';
+}
+const paperSelect = () => `<label class="paperpick"><span>Paper</span><select data-paper>${[['letter', 'Letter'], ['a4', 'A4']].map(([v, l]) => `<option value="${v}"${printOpts().paper === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
 function printOpts() {
-  try { return { paper: 'letter', cropMarks: true, backs: true, ...JSON.parse(localStorage.getItem('dcoa-print') || '{}') }; } catch { return { paper: 'letter', cropMarks: true, backs: true }; }
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('dcoa-print') || '{}'); } catch { /* private mode */ }
+  return { paper: defaultPaper(), cropMarks: true, backs: true, ...saved };
 }
 function printView() {
   const c = state.c, o = printOpts();
@@ -622,19 +633,18 @@ function printView() {
   </div>
   <div class="panel"><h2>For the Chisel and the designer</h2>
     <div class="btns">
-      <button class="btn ghost" data-act="doc" data-doc="grid">Chisel grid</button>
-      <button class="btn ghost" data-act="doc" data-doc="epilogue">Epilogue</button>
+      <button class="btn ghost" data-act="chiselpdf">Chisel pages (PDF)</button>
       <button class="btn ghost" data-act="doc" data-doc="bible">Case bible</button>
       <button class="btn ghost" data-act="doc" data-doc="city">City plan</button>
     </div>
-    <p class="small muted">These open your browser's print dialog. Choose "Save as PDF" to keep a copy.</p>
+    <p class="small muted">Chisel pages has the question grid and the epilogue. The case bible and city plan open your browser's print window.</p>
   </div>
   <div class="panel"><h2>Back up</h2><p class="hint">Save the whole case, pictures included, as a file. Restore it from the My cases tab on any device.</p><button class="btn ghost" data-act="export" data-id="${c.id}">Download backup</button></div>`;
 }
 
 function docHTML(kind, c = state.c) {
   const base = location.href.split('#')[0].replace(/[^/]*$/, '');
-  const css = `@page{size:${kind === 'grid' || kind === 'city' ? 'letter landscape' : 'letter'};margin:10mm}
+  const css = `@page{size:${kind === 'city' ? 'letter landscape' : 'letter'};margin:10mm}
   body{font:10pt/1.35 "Courier Prime","Courier New",monospace;color:#111;margin:0}
   h1{font:400 20pt "Special Elite","Courier New",monospace;margin:0 0 6pt}
   h2{font:600 11pt Oswald,Arial Narrow,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:12pt 0 4pt;border-bottom:1px solid #999}
@@ -656,16 +666,7 @@ function docHTML(kind, c = state.c) {
   .legal{position:fixed;left:0;right:0;bottom:0;font:6.5pt Arial,sans-serif;color:#555;text-align:center;background:#fff;padding-top:2pt}`;
   const fonts = `<link rel="stylesheet" href="${base}css/styles.css" media="none" onload="this.media='all'">`;
   let body = '';
-  if (kind === 'grid') {
-    const { codes } = assignCodes(c);
-    const sus = suspects(c);
-    const halves = [c.cards.slice(0, 6), c.cards.slice(6)].filter(h => h.length);
-    body = `<h1>${esc(c.title)}: Chisel grid</h1>` + halves.map(cols => `<table><thead><tr><th class="rowh"></th>${cols.map(k => `<th>(${letterOf(c, k.id)}) ${esc(CARD_TYPES[k.type].label)}<br>${esc(cardName(c, k))}</th>`).join('')}</tr></thead><tbody>
-      ${sus.map(s => `<tr><th class="rowh">${esc(cardName(c, s))}</th>${cols.map(k => `<td>${orderedCell(cellResponses(c, s.id, k.id)).map(r => `<div class="${r.kind === 'useful' ? '' : 'lie'}"><span class="code">${codes.get(r.id)}</span>${esc(r.text)}${r.look ? ` <span class="look">${esc(lookLine(c, r.look))}</span>` : ''}</div>`).join('<div style="height:3pt"></div>')}</td>`).join('')}</tr>`).join('')}
-      </tbody></table><div style="height:8pt"></div>`).join('') + '<p class="meta">Black: most useful response. Red: lie or misdirection.</p>';
-  } else if (kind === 'epilogue') {
-    body = `<h1>${esc(c.title)}: epilogue</h1><p>${esc(c.epilogue)}</p>`;
-  } else if (kind === 'city') {
+  if (kind === 'city') {
     const nums = placeNumbers(c);
     body = `<h1>${esc(c.title)}: city plan</h1><div class="map"><img src="${base}assets/kit/templates/city_planner.jpg">${nums.map(n => { const l = LOCATIONS[n - 1]; return `<span class="pin" style="left:${l.xy[0] * 100}%;top:${l.xy[1] * 100}%"></span>`; }).join('')}</div>
       <p class="meta">Districts: ${esc(districtsUsed(c).join(', ') || 'none')}</p>`;
@@ -821,11 +822,22 @@ const ACTIONS = {
     } catch (e) { prog.textContent = e.message || 'Could not make the PDF.'; }
     el.disabled = false;
   },
-  async libdoc(el) {
+  async libchisel(el) {
     const entry = (await loadLibrary()).find(x => x.slug === el.dataset.slug);
     if (!confirm('This shows the solution. Only the Chisel should open it. Continue?')) return;
-    const data = await loadLibraryCase(entry);
-    printDoc(el.dataset.doc, migrate(JSON.parse(JSON.stringify(data.case))));
+    const prog = $('#libprog-' + entry.slug);
+    el.disabled = true; prog.textContent = 'Drawing the Chisel pages ...';
+    try {
+      const data = await loadLibraryCase(entry);
+      prog.textContent = `Saved ${await buildChiselPDF(migrate(JSON.parse(JSON.stringify(data.case))), printOpts())}. Chisel only.`;
+    } catch (e) { prog.textContent = e.message || 'Could not make the PDF.'; }
+    el.disabled = false;
+  },
+  async chiselpdf(el) {
+    const prog = $('#pdfProgress');
+    el.disabled = true; prog.textContent = 'Drawing the Chisel pages ...';
+    try { prog.textContent = `Saved ${await buildChiselPDF(state.c, printOpts())}.`; } catch (e) { prog.textContent = e.message || 'Could not make the PDF.'; }
+    el.disabled = false;
   },
   async libcopy(el) {
     const entry = (await loadLibrary()).find(x => x.slug === el.dataset.slug);
@@ -1037,6 +1049,11 @@ view.addEventListener('input', e => {
 view.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'libStatus') { libStatus = el.value; filesView(); return; }
+  if (el.matches('[data-paper]')) {
+    try { localStorage.setItem('dcoa-print', JSON.stringify({ ...printOpts(), paper: el.value })); } catch { /* ignore */ }
+    $$('[data-paper]').forEach(x => { x.value = el.value; });
+    return;
+  }
   if (el.id === 'pPaper' || el.id === 'pMarks' || el.id === 'pBacks') {
     const o = { paper: $('#pPaper').value, cropMarks: $('#pMarks').checked, backs: $('#pBacks').checked };
     try { localStorage.setItem('dcoa-print', JSON.stringify(o)); } catch { /* ignore */ }

@@ -1,5 +1,5 @@
 // A short example case, written for this tool. Shows every part of a case.
-import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202612312201';
+import { newCase, newCard, newSearch, newResponse, uid } from '../model.js?v=202701012214';
 
 export function demoCase() {
   const c = newCase('The Last Encore');
@@ -42,7 +42,7 @@ export function demoCase() {
     { text: 'How will players learn about the Bradbury Building office (48)?', by: 'Moretti on Pike, search of Pike', done: true },
   ];
   c.questions.push(
-    { text: 'How will players learn why Pike was being blackmailed?', by: 'Search of Pike, search of Moretti, Moretti on Pike', done: true },
+    { text: 'How will players learn why Pike was being blackmailed?', by: 'Black book (9), anyone on card G, search of Pike, search of Moretti', done: true },
     { text: 'How will players clear Vera and Moretti?', by: 'Search of Vera (taxi receipt), search (22), coroner\'s report (54)', done: true },
   );
   c.places = [
@@ -71,7 +71,7 @@ export function demoCase() {
   R(B, E, 'useful', '"Rat poison? Detective, I sing for a living. I don\'t even cook."');
   R(B, F, 'useful', 'She goes pale. "It helps my headaches. A few drops on a handkerchief. I never gave Lenny a drop of it."');
   R(B, F, 'lie', '"Sal gave me that. Said it helps a girl sleep. Ask him where he gets it, and who else he\'s given it to."');
-  R(B, G, 'useful', '"So that\'s why Pike kept coming around. Lenny said the doctor would pay for his new horn."');
+  R(B, G, 'useful', '"So that\'s why Pike kept coming around. Lenny said the doctor signed prescriptions for people he\'d never met."');
   // Pike
   R(C, A, 'useful', '"A tragic case. He relied on barbiturates to sleep. I warned him about mixing them with gin." He checks his watch.');
   R(C, A, 'lie', '"Lenny owed money to the worst people in this city. I would look at the company he kept at Slapsy Maxie\'s (9)."');
@@ -82,7 +82,7 @@ export function demoCase() {
   R(C, E, 'useful', 'He studies the box a moment too long. "Common enough. Every cellar in the city has one. Where did you say you found it?"');
   R(C, E, 'lie', '"Strychnine? Then it wasn\'t the pills at all. I\'d look at whoever poured his drinks."');
   R(C, F, 'useful', '"Chloroform. Useless as a poison by mouth. Whoever owns that wanted someone quiet, not dead."');
-  R(C, G, 'useful', '"Ridiculous." His jaw tightens. "I have nothing to hide and I\'ll say nothing more without my lawyer."');
+  R(C, G, 'useful', '"Ridiculous." His jaw tightens. "Every prescription I sign is for a real patient. Talk to my lawyer."');
   // Moretti
   R(D, A, 'useful', '"Lenny owed me two grand. You think I\'d kill a guy who owes me money? Ask his sawbones, Pike. They were thick as thieves."');
   R(D, A, 'lie', '"Musicians. They all end up the same way. Pills, gin, a cheap room."');
@@ -92,7 +92,7 @@ export function demoCase() {
   R(D, D, 'useful', '"I said things to Lenny I shouldn\'t have. Doesn\'t mean I did anything."');
   R(D, E, 'useful', '"We got rats at the club. We got traps for that. Never seen this box."');
   R(D, F, 'useful', '"That\'s Vera\'s. She keeps it in her purse. Says it\'s for headaches."');
-  R(D, G, 'useful', '"Ha! Lenny had guts. Pike must have been sweating bullets."');
+  R(D, G, 'useful', '"Ha! Lenny had guts. Pike writes those prescriptions for my boys, and Lenny made him pay to keep it quiet."');
   R(D, G, 'lie', '"Lenny squeezed everybody. Including Vera. Did you know that?"', B.id);
 
   const S = (kind, ref, text, action = 'none', target = '', extra = {}) => {
@@ -107,7 +107,7 @@ export function demoCase() {
   S('suspect', D.id, 'Moretti spreads his arms. "Go ahead." A roll of bills, a pistol permit and a bottle of pills prescribed by Dr. H. Pike to a Mrs. Ethel Dunn. "My aunt," he says. He doesn\'t have an aunt.');
   S('location', 32, 'Lenny\'s room smells of gin. An empty pill bottle on the nightstand is labelled "Dr. H. Pike, L.A. General (54)". Under the mattress, five crisp twenties and a note in Lenny\'s hand: "The book stays in the horn case."');
   S('location', 26, 'Vera\'s suite is all packed boxes and train timetables. In the wastebasket is a crumpled note in Lenny\'s hand: "Sign with that label and I tell them about Kansas City."');
-  S('location', 9, 'The band is rehearsing without a trumpet. Lenny\'s horn case is still under the piano at Slapsy Maxie\'s. In the lining is a little black book: "H.P., $200, every Friday." The bartender whistles. "So that\'s why his doctor always looked sick."', 'take', G.id, { archive: true });
+  S('location', 9, 'The band is rehearsing without a trumpet. Lenny\'s horn case is still under the piano at Slapsy Maxie\'s. In the lining is a little black book: "H.P., $200, every Friday, or the Medical Board sees the prescriptions."', 'take', G.id, { archive: true });
   S('location', 54, 'The coroner\'s report is fresh off the typewriter. Down the hall, a man in a pressed suit is asking the nurse what it says.', 'custom', '', { instruction: 'FLIP CASE CARD C AND PLACE DR. HAROLD PIKE AT (54). REVEAL MYSTERY CARD 1. ASK PIKE 1 FREE QUESTION.', archive: true });
   S('location', 48, 'Pike\'s office is neat as a pin. In the bottom drawer, behind the medical journals, is a half-empty box of rat poison.', 'take', E.id, { archive: true });
   S('other', '', 'Nobody here knew Lenny Vance or wants to. A cab driver who nearly ran you down presses a bill into your hand to forget all about it.', 'custom', '', { instruction: 'RECEIVE 1 SCRATCH' });

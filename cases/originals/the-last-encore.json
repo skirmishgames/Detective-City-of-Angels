@@ -59,7 +59,7 @@
    },
    {
     "text": "How will players learn why Pike was being blackmailed?",
-    "by": "Search of Pike, search of Moretti, Moretti on Pike",
+    "by": "Black book (9), anyone on card G, search of Pike, search of Moretti",
     "done": true
    },
    {
@@ -305,7 +305,7 @@
      {
       "id": "r1e4i3jpfzl",
       "kind": "useful",
-      "text": "\"So that's why Pike kept coming around. Lenny said the doctor would pay for his new horn.\"",
+      "text": "\"So that's why Pike kept coming around. Lenny said the doctor signed prescriptions for people he'd never met.\"",
       "look": ""
      }
     ]
@@ -381,7 +381,7 @@
      {
       "id": "r16ubo0kfzl",
       "kind": "useful",
-      "text": "\"Ridiculous.\" His jaw tightens. \"I have nothing to hide and I'll say nothing more without my lawyer.\"",
+      "text": "\"Ridiculous.\" His jaw tightens. \"Every prescription I sign is for a real patient. Talk to my lawyer.\"",
       "look": ""
      }
     ]
@@ -451,7 +451,7 @@
      {
       "id": "r4jbsd4wfzl",
       "kind": "useful",
-      "text": "\"Ha! Lenny had guts. Pike must have been sweating bullets.\"",
+      "text": "\"Ha! Lenny had guts. Pike writes those prescriptions for my boys, and Lenny made him pay to keep it quiet.\"",
       "look": ""
      },
      {
@@ -565,7 +565,7 @@
     "loc": 9,
     "suspect": "",
     "title": "",
-    "text": "The band is rehearsing without a trumpet. Lenny's horn case is still under the piano at Slapsy Maxie's. In the lining is a little black book: \"H.P., $200, every Friday.\" The bartender whistles. \"So that's why his doctor always looked sick.\"",
+    "text": "The band is rehearsing without a trumpet. Lenny's horn case is still under the piano at Slapsy Maxie's. In the lining is a little black book: \"H.P., $200, every Friday, or the Medical Board sees the prescriptions.\"",
     "action": "take",
     "target": "cardx7jdf1gfzl",
     "place": "",

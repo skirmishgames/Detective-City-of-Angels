@@ -496,3 +496,6 @@ body[data-tab="about"] main > h1::after { display: block; background-image: url(
 .facepick { position: relative; cursor: crosshair; margin: .4rem 0; line-height: 0; }
 .facepick img { width: 100%; border-radius: 6px; }
 .facepick i { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px #000; pointer-events: none; }
+
+.paperpick { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; }
+.paperpick select { width: auto; min-height: 32px; padding: .2rem .4rem; }

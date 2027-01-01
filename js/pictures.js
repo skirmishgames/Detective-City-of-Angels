@@ -1,9 +1,9 @@
 // "Add your own pictures" for a published case. Pictures live in this browser only (IndexedDB).
-import { LETTERS, cardName, migrate } from './model.js?v=202612312201';
-import * as store from './store.js?v=202612312201';
-import { loadLibrary, loadLibraryCase } from './library.js?v=202612312201';
-import { renderCaseCard, renderMysteryFront, fontsReady } from './render.js?v=202612312201';
-import { resetPlayCache } from './play.js?v=202612312201';
+import { LETTERS, cardName, migrate } from './model.js?v=202701012214';
+import * as store from './store.js?v=202701012214';
+import { loadLibrary, loadLibraryCase } from './library.js?v=202701012214';
+import { renderCaseCard, renderMysteryFront, fontsReady } from './render.js?v=202701012214';
+import { resetPlayCache } from './play.js?v=202701012214';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const FACE = { x: 0.5, y: 0.3, w: 0.4 };
