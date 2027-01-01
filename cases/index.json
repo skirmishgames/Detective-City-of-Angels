@@ -81,7 +81,15 @@
     "1.5: applied lessons from the first Fade Out playtest. Added a coroner's report (Mystery card 1), made the killer's motive easier to find, gave every search a real clue and replaced a weak lie. Sleuth mode now starts on Day 8. Card text and pictures now match.",
     "1.6: after a player's feedback, Lenny's black book and every suspect asked about it now say what the blackmail was about."
    ],
-   "playtests": [],
+   "playtests": [
+    {
+     "date": "2027-01-01",
+     "mode": "Sleuth",
+     "players": 1,
+     "result": "Solved on the first guess (Hard Sleuth)",
+     "difficulty": "Easy, like an introductory case"
+    }
+   ],
    "testNotes": [
     "New players: is this a good first case? Which rules did you have to look up?",
     "Length: how many days did it take, and did it feel too short?",
